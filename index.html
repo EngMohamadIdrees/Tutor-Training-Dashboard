@@ -1,61 +1,2292 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#056fec"><title>Tutor Training Dashboard</title>
-<!-- CONFIG: paste the deployed Apps Script Web App URL below; keep brand assets in logos/. -->
-<script>const CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbxnZNvlnJVTALWKnWfHwBiHZT3DfS3HwRAD4attKLpNleLCwqIfhJcymOTIDRkNrG6mIQ/exec',LOGOS:{mcit:'mcit.png',decp:'decp.png',ischool:'ischool.png'},COLORS:{blue:'#056fec',orange:'#ff7f1c',yellow:'#fed701',black:'#000000'},QUESTION_SECONDS:120,TOTAL_SECONDS:600};</script>
-<style>
-:root{--blue:#056fec;--orange:#ff7f1c;--yellow:#fed701;--black:#000;--ink:#172033;--muted:#667085;--line:#e5eaf1;--surface:#fff;--canvas:#f5f7fb;--green:#14804a;--red:#c03535;--shadow:0 10px 30px #132b4a12}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:700}button:hover{filter:brightness(.95)}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:var(--orange);color:#000}.soft{background:#eaf2ff;color:var(--blue)}.danger{background:#fee;color:#9e2525}.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.wrap{max-width:1440px;margin:auto;padding:24px}.hidden{display:none!important}.brand{display:flex;align-items:center;gap:12px}.logos{display:flex;align-items:center;gap:12px;background:#fff;padding:8px 12px;border-radius:12px}.logos img{width:auto;height:42px;max-width:120px;object-fit:contain}.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 12%,#dbeaff 0,transparent 30%),var(--canvas)}.login-card{background:#fff;width:min(460px,100%);padding:30px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}h1,h2,h3,p{margin-top:0}h1{font-size:28px;line-height:1.2}h2{font-size:21px}h3{font-size:16px}.muted{color:var(--muted)}.field{display:grid;gap:6px;margin:14px 0}.field label{font-weight:700;font-size:13px}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;padding:11px 12px;border:1px solid #d8dee9;border-radius:9px;background:#fff;color:var(--ink)}.field textarea{min-height:95px;resize:vertical}.tabs{display:flex;gap:6px;padding:4px;background:#f0f3f8;border-radius:11px;margin:18px 0}.tabs button{flex:1;background:transparent;color:#667085}.tabs button.active{background:#fff;color:var(--blue);box-shadow:0 1px 5px #0001}.top{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5}.brand h2{margin:0}.shell{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 74px)}aside{background:var(--black);padding:18px 12px;color:#fff}.nav{display:grid;gap:5px;position:sticky;top:92px}.nav button{background:transparent;color:#c9d1df;text-align:left;font-weight:600}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.main{padding:24px;min-width:0}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}.heading h1{margin-bottom:4px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.stat strong{display:block;font-size:28px;line-height:1.2}.stat span{color:var(--muted);font-size:13px}.columns{grid-template-columns:repeat(2,minmax(0,1fr))}.badge{display:inline-flex;padding:4px 9px;border-radius:20px;background:#eef2f7;color:#475467;font-size:12px;font-weight:800;white-space:nowrap}.badge.Passed{background:#e4f7ec;color:#146c3b}.badge.Failed,.badge.Withdrawn{background:#ffe8e6;color:#a12d25}.badge.In.Progress{background:#fff2d9;color:#855300}.badge.Not.Started.Yet{background:#edf2f8;color:#475467}.progress{height:9px;background:#e7ecf4;border-radius:10px;overflow:hidden}.progress i{height:100%;display:block;background:var(--yellow);border-radius:10px}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}table{border-collapse:collapse;width:100%;min-width:700px}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{background:#f8fafc;color:#475467;font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap}td{font-size:14px}tr:last-child td{border:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 13px}.toolbar input{max-width:280px}.actions{display:flex;gap:7px;flex-wrap:wrap}.toast{position:fixed;bottom:18px;right:18px;z-index:30;padding:13px 17px;background:#162033;color:#fff;border-radius:11px;box-shadow:var(--shadow);max-width:min(420px,90vw)}.toast.error{background:#9f2e2e}.empty{padding:35px;text-align:center;color:var(--muted)}.modal{position:fixed;inset:0;background:#0b1425a6;z-index:20;display:grid;place-items:center;padding:18px}.modal>section{background:#fff;border-radius:16px;padding:22px;width:min(650px,100%);max-height:90vh;overflow:auto}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.profilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kv{padding:10px;background:#f7f9fc;border-radius:8px}.kv small{display:block;color:var(--muted)}.video{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.video:last-child{border:0}.exam{max-width:900px;margin:auto}.examtop{display:flex;justify-content:space-between;gap:14px;position:sticky;top:74px;background:var(--canvas);padding:10px 0;z-index:3}.timer{font-variant-numeric:tabular-nums;font-weight:900}.camera{width:128px;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover}.warning{background:#fff3c4;border:1px solid #efc644;color:#5a4700;padding:10px 14px;border-radius:10px}.choice{display:block;padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0;cursor:pointer}.choice:has(input:checked){border-color:var(--blue);background:#eef5ff}.noprint{display:block}@media(max-width:850px){.shell{grid-template-columns:1fr}aside{padding:8px;overflow:auto}.nav{position:static;display:flex;min-width:max-content}.nav button{text-align:center;padding:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:0 12px}.logos img{height:32px;max-width:88px}.main{padding:17px}.wrap{padding:14px}}@media(max-width:560px){.columns{grid-template-columns:1fr}.heading{display:block}.heading>.actions{margin-top:12px}.top .brand h2{font-size:15px}.logos{gap:5px;padding:5px}.logos img{height:26px;max-width:65px}.stats{gap:9px}.card{padding:14px}.profilegrid{grid-template-columns:1fr}.examtop{top:70px;flex-wrap:wrap}.camera{width:85px}}
-.badge.Passed{background:#e4f7ec;color:#146c3b}.badge.In-Progress{background:#fff2d9;color:#855300}.badge.Not-Started-Yet{background:#edf2f8;color:#475467}.badge.target{background:#edf2f8;color:#475467}.refreshing .spin{display:inline-block;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.user-menu{position:relative}.user-chip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 2px 8px #16203312;transition:box-shadow .2s}.user-chip:hover{box-shadow:0 5px 16px #16203322}.user-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900}.user-meta{text-align:left;max-width:190px}.user-name{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}.role-pill{display:inline-block;padding:1px 7px;border-radius:12px;background:var(--blue);color:#fff;font-size:10px;font-weight:800}.role-pill.admin{background:#000;color:var(--yellow)}.role-pill.mentor{background:var(--orange);color:#000}.account-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:180px;padding:7px;border:1px solid var(--line);background:#fff;border-radius:12px;box-shadow:var(--shadow);z-index:12}.account-menu button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink)}.account-menu button:hover{background:#f4f7fb}.announcement{position:relative;padding:16px 18px 16px 22px;border:1px solid var(--line);border-radius:13px;background:#fff;margin:12px 0;overflow:hidden}.announcement:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--blue)}.announcement.important:before{background:var(--orange)}.announcement-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.announcement-title{font-weight:850;font-size:17px;margin:0}.announcement-date,.announcement-meta{font-size:12px;color:var(--muted)}.new-badge{background:var(--yellow);color:#000;border-radius:10px;padding:2px 7px;font-size:10px;font-weight:900;animation:pulse 2s ease-in-out infinite}.important-badge{background:var(--orange);color:#000;border-radius:10px;padding:2px 7px;font-size:10px;font-weight:900}@keyframes pulse{50%{box-shadow:0 0 0 4px #fed70144}}.announcement-body{white-space:pre-wrap;margin:8px 0}.announcement details summary{cursor:pointer;color:var(--blue);font-weight:700}.announcement details[open] summary{margin-bottom:7px}
-@media(max-width:560px){.user-meta{display:none}.user-chip{padding:4px}.user-avatar{width:36px;height:36px}.top .brand h2{display:none}}
-@media print{aside,.top,.noprint,button{display:none!important}body{background:#fff}.shell{display:block}.main{padding:0}.card{box-shadow:none}}
-</style></head><body>
-<div id="login" class="login"><div class="login-card"><div class="logos" style="justify-content:center;margin-bottom:22px"><img src="mcit.png" alt="Ministry of Communications and Information Technology"><img src="decp.png" alt="Digital Egypt Cubs"><img src="ischool.png" alt="iSchool"></div><h1>Tutor Training Dashboard</h1><p class="muted">Sign in to continue to your training workspace.</p><div class="tabs"><button class="active" data-role="tutor">Tutor</button><button data-role="mentor">Mentor</button><button data-role="admin">Admin</button></div><form id="loginForm"><div id="loginFields"></div><button style="width:100%;margin-top:8px">Sign in</button></form><p class="muted" style="font-size:12px;margin:15px 0 0">Your information is protected by role based access.</p></div></div>
-<div id="app" class="hidden"><header class="top"><div class="brand"><div class="logos"><img src="mcit.png" alt="MCIT"><img src="decp.png" alt="Digital Egypt Cubs"><img src="ischool.png" alt="iSchool"></div><h2>Tutor Dashboard</h2></div><div class="actions"><button class="ghost" id="refreshBtn" onclick="refreshDashboard()"><span class="spin">↻</span> <span id="refreshLabel">Refresh</span></button><div class="user-menu"><button id="who" class="user-chip" aria-haspopup="true" aria-expanded="false" onclick="toggleAccountMenu()"><span id="userAvatar" class="user-avatar"></span><span class="user-meta"><span id="userName" class="user-name" dir="auto"></span><span id="userRole" class="role-pill"></span></span></button><div id="accountMenu" class="account-menu hidden"><button id="resetAdminPassword" class="hidden" onclick="openAdminPasswordModal()">Reset Password</button><button id="logout">Sign out</button></div></div></div></header><div class="shell"><aside><nav class="nav" id="nav"></nav></aside><main class="main" id="view"><div class="empty">Loading your dashboard…</div></main></div></div>
-<div id="modal" class="modal hidden"><section><div id="modalBody"></div><div class="modalfoot" id="modalFoot"></div></section></div><div id="toast" class="toast hidden"></div><video id="camera" class="hidden" autoplay muted playsinline></video><audio id="audio"></audio>
-<script>
-const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), state={role:'tutor',data:null,token:sessionStorage.getItem('td_token')||'',view:'',exam:null,stream:null,timer:null,warningTimer:null,sort:{},pending:0};
-async function syncRefreshButton(){const b=$('#refreshBtn');if(!b)return;b.disabled=state.pending>0;b.classList.toggle('refreshing',state.pending>0);$('#refreshLabel').textContent=state.pending?'Refreshing…':'Refresh';}
-const API=async(action,extra={})=>{if(!CONFIG.API_URL||CONFIG.API_URL.includes('PASTE_'))throw Error('Set CONFIG.API_URL in index.html first.');state.pending++;syncRefreshButton();try{const r=await fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:state.token,...extra})});const x=await r.json();if(!x.ok)throw Error(x.error||'Request failed');return x.data}finally{state.pending=Math.max(0,state.pending-1);syncRefreshButton()}};
-function toast(s,bad=false){const e=$('#toast');e.textContent=s;e.className='toast'+(bad?' error':'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),3600)}
-function modal(title,body,buttons){$('#modalBody').innerHTML=`<h2>${esc(title)}</h2>${body}`;$('#modalFoot').innerHTML='';buttons.forEach(b=>{const x=document.createElement('button');x.textContent=b.label;x.className=b.cls||'';x.onclick=()=>b.run();$('#modalFoot').appendChild(x)});$('#modal').classList.remove('hidden')}function closeModal(){$('#modal').classList.add('hidden')}
-const forms={tutor:`<div class="field"><label>Tutor NID (14 digits)</label><input name="nid" inputmode="numeric" pattern="[0-9]{14}" maxlength="14" required autocomplete="username"></div>`,mentor:`<div class="field"><label>Mentor Name</label><input name="name" required autocomplete="username"></div><div class="field"><label>Password</label><input type="password" name="password" required autocomplete="current-password"></div>`,admin:`<div class="field"><label>Admin Email</label><input type="email" name="email" required autocomplete="username"></div><div class="field"><label>Password</label><input type="password" name="password" required autocomplete="current-password"></div>`};let role='tutor';async function setRole(r){role=r;document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('active',x.dataset.role===r));$('#loginFields').innerHTML=forms[r]}document.querySelectorAll('[data-role]').forEach(x=>x.onclick=()=>setRole(x.dataset.role));setRole('tutor');
-$('#loginForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));try{const x=await API('login',{role,...d});state.token=x.token;state.role=x.role;sessionStorage.setItem('td_token',x.token);await load()}catch(err){toast(err.message,true)}};
-function setUserChip(){const name=state.role==='tutor'?state.data.profile.name:state.role==='mentor'?state.data.mentor.name:state.data.admin.email;const words=String(name||'User').trim().split(/\s+/),initials=words.map(w=>Array.from(w)[0]||'').slice(0,2).join('').toLocaleUpperCase();$('#userName').textContent=name||'User';$('#userAvatar').textContent=initials||'U';$('#userRole').textContent=state.role==='admin'?'Admin':state.role==='mentor'?'Mentor':'Tutor';$('#userRole').className='role-pill '+state.role;$('#resetAdminPassword').classList.toggle('hidden',state.role!=='admin');}
-async function load(){try{state.data=await API('bootstrap');state.role=state.data.role;$('#login').classList.add('hidden');$('#app').classList.remove('hidden');setUserChip();setupNav();render()}catch(e){if(state.token){sessionStorage.removeItem('td_token');state.token=''}$('#app').classList.add('hidden');$('#login').classList.remove('hidden');if(e.message!=='Session expired. Sign in again.')toast(e.message,true)}}
-async function refreshDashboard(){if(state.pending)return;const keepView=state.view,values={};$('#view').querySelectorAll('input[id],select[id]').forEach(e=>values[e.id]=e.value);try{state.data=await API('bootstrap');state.role=state.data.role;state.view=keepView;setUserChip();setupNav();render();Object.entries(values).forEach(([id,value])=>{const e=document.getElementById(id);if(e)e.value=value});Object.keys(values).forEach(id=>{const e=document.getElementById(id);if(e)e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}))});toast('Dashboard refreshed.')}catch(e){if(e.message==='Session expired. Sign in again.'||e.message==='Account unavailable.'){await load();return}toast(e.message,true)}}
-function toggleAccountMenu(){const m=$('#accountMenu');m.classList.toggle('hidden');$('#who').setAttribute('aria-expanded',String(!m.classList.contains('hidden')))}document.addEventListener('click',e=>{if(!e.target.closest('.user-menu')){$('#accountMenu')?.classList.add('hidden');$('#who')?.setAttribute('aria-expanded','false')}});
-async function openAdminPasswordModal(){modal('Reset Admin password',`<div class="field"><label>Current password</label><input id="apCurrent" type="password" autocomplete="current-password"></div><div class="field"><label>New password (minimum 8 characters)</label><input id="apNew" type="password" autocomplete="new-password"></div><div class="field"><label>Confirm new password</label><input id="apConfirm" type="password" autocomplete="new-password"></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Change password',run:async()=>{const next=$('#apNew').value;if(next.length<8)return toast('New password must be at least 8 characters.',true);if(next!==$('#apConfirm').value)return toast('Password confirmation does not match.',true);try{await admin('resetPassword',{currentPassword:$('#apCurrent').value,newPassword:next,confirmPassword:$('#apConfirm').value});closeModal();toast('Password updated. Other Admin sessions were signed out.')}catch(e){toast(e.message,true)}}}])}
-$('#logout').onclick=async()=>{try{await API('logout')}catch{} sessionStorage.removeItem('td_token');state.token='';state.exam=null;stopCamera();$('#app').classList.add('hidden');$('#login').classList.remove('hidden')};if(state.token)load();
-const navs={tutor:[['home','Overview'],['videos','Training videos'],['assessment','Assessment'],['profile','My profile']],mentor:[['home','My group'],['announcements','Announcements']],admin:[['home','Overview'],['tutors','Tutors'],['mentors','Mentors'],['tracks','Tracks & links'],['videos','Videos'],['questions','Question bank'],['settings','Features & assessment'],['announcements','Announcements']]};function setupNav(){const allowed=navs[state.role];$('#nav').innerHTML=allowed.map(x=>`<button data-view="${x[0]}" class="${state.view===x[0]?'active':''}">${x[1]}</button>`).join('');$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.view=b.dataset.view;render()});if(!allowed.some(x=>x[0]===state.view))state.view='home';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view))}
-function stats(obj){return `<div class="grid stats">${Object.entries(obj).map(([k,v])=>`<div class="card stat"><strong>${esc(v)}</strong><span>${esc(k)}</span></div>`).join('')}</div>`}function heading(title,sub='',right=''){return `<div class="heading"><div><h1>${esc(title)}</h1><div class="muted">${esc(sub)}</div></div><div class="actions">${right}</div></div>`}function badge(s){return `<span class="badge ${esc(s).replaceAll(' ','-')}">${esc(s||'—')}</span>`}function progress(p){return `<div style="display:flex;align-items:center;gap:8px;min-width:125px"><div class="progress" style="flex:1"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div><small>${p}%</small></div>`}
-function render(){setupNav();const v=state.view;if(state.role==='tutor'){if(v==='home')return tutorHome();if(v==='videos')return tutorVideos();if(v==='assessment')return tutorAssessment();if(v==='profile')return tutorProfile()}if(state.role==='mentor'){if(v==='home')return mentorHome();if(v==='announcements')return announceUI()}if(state.role==='admin')return adminPage(v);$('#view').innerHTML='<div class="empty">Nothing to show.</div>'}
-function tutorHome(){const d=state.data,p=d.progress,done=JSON.parse(p.videoIds||'[]').length,total=d.videos.length,pct=Math.round((done+(d.assessmentComplete?1:0))/(total+1||1)*100);$('#view').innerHTML=heading('Welcome, '+(d.profile.name||'Tutor'),'Your training progress and next steps.')+stats({'Videos completed':`${done} / ${total}`,'Assessment':d.assessmentComplete?'Finished — grade shared by Mentor after review':'Not completed','Overall progress':pct+'%'})+`<div class="grid columns"><section class="card"><h2>Training progress</h2>${progress(pct)}<p class="muted" style="margin:12px 0 0">${done<total?'Continue with your next assigned video.':d.assessmentComplete?'You have finished your assessment. Your Mentor will share your grade after review.':'All videos complete. Assessment is '+(assessmentOpen(d)?'ready to start.':'currently closed.')}</p><div class="actions" style="margin-top:16px"><button onclick="go('videos')">Training videos</button><button class="secondary" onclick="go('assessment')" ${!assessmentOpen(d)||done<total||d.assessmentComplete?'disabled':''}>Assessment</button></div></section><section class="card"><h2>Quick actions</h2><div class="actions"><a class="buttonlink" href="${esc(d.links.dashboard||'#')}" target="_blank" rel="noopener"><button class="soft">iSchool Dashboard</button></a><a href="${esc(d.links.handbook||'#')}" target="_blank" rel="noopener"><button class="ghost">Instructor Handbook</button></a>${d.track?.materialLink?`<a href="${esc(d.track.materialLink)}" target="_blank" rel="noopener"><button class="secondary">Open Material</button></a>`:''}</div></section></div><section class="card" style="margin-top:16px"><h2>Announcements</h2>${listAnnouncements(d.announcements)}</section>`}
-function assessmentOpen(d){return d.features?.assessment_open===true||d.features?.assessment_open==='true'||d.features?.['assessment_track_'+d.profile.track]===true||d.features?.['assessment_track_'+d.profile.track]==='true'}function go(v){state.view=v;render()}
-function tutorVideos(){const d=state.data;$('#view').innerHTML=heading('Training videos','Watch each video and enter its code to unlock the next one.',d.track?.materialLink?`<a target="_blank" rel="noopener" href="${esc(d.track.materialLink)}"><button class="secondary">Open Material</button></a>`:'')+`<section class="card">${d.videos.length?d.videos.map((v,i)=>`<div class="video"><div><b>${i+1}. ${esc(v.title)}</b><div class="muted">${v.done?'Completed':'Watch the video, then enter its code.'}</div></div><div class="actions"><a href="${esc(v.link)}" target="_blank" rel="noopener"><button class="soft">Open video</button></a>${v.done?badge('Completed'):`<button onclick="videoCode('${esc(v.id)}')">Enter code</button>`}</div></div>`).join(''):'<div class="empty">No videos assigned yet.</div>'}</section>`}
-async function videoCode(id){modal('Verify video completion',`<p>Enter the code shown at the end of this video.</p><div class="field"><label>Secret code</label><input id="videoCode" autocomplete="off"></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Verify',run:async()=>{try{await API('tutor.videoCode',{videoId:id,code:$('#videoCode').value});closeModal();toast('Video completed.');await load()}catch(e){toast(e.message,true)}}}])}
-function tutorProfile(){const t=state.data.profile;$('#view').innerHTML=heading('My profile','Your assigned training details.')+`<section class="card"><div class="profilegrid">${Object.entries({'Mentor Name':t.mentorName,'Track Name':t.track,'Level Number':t.level,'iSchool Dashboard Account':t.dashboardAccount,'Tutor ID':t.id,'Tutor Name':t.name,'Tutor Personal Email':t.email,'Tutor NID':t.nid,'Tutor Type':t.type}).map(([k,v])=>`<div class="kv"><small>${esc(k)}</small><b>${esc(v||'—')}</b></div>`).join('')}</div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><button class="danger" onclick="withdraw()">Withdraw from initiative</button></section>`}async function withdraw(){modal('Withdraw from the initiative',`<p>This will end your session and block further sign in until an Admin reactivates your account.</p><div class="field"><label>Optional reason</label><textarea id="withdrawReason" maxlength="1000"></textarea></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Confirm withdrawal',cls:'danger',run:async()=>{try{await API('tutor.withdraw',{reason:$('#withdrawReason').value});closeModal();sessionStorage.removeItem('td_token');state.token='';toast('Your withdrawal was recorded.');$('#logout').click()}catch(e){toast(e.message,true)}}}])}
-function tutorAssessment(){const d=state.data,p=d.progress,ready=assessmentOpen(d)&&d.videos.every(v=>v.done)&&!d.assessmentComplete;$('#view').innerHTML=heading('Assessment','Complete the assessment after finishing every assigned video.')+`<section class="card">${d.assessmentComplete?`<h2>Assessment finished</h2><p>Your assessment is being reviewed. Your Mentor will announce your grade to you.</p>`:`<h2>${ready?'Ready to begin':'Not ready yet'}</h2><p class="muted">${!d.videos.every(v=>v.done)?'Finish all training videos first.':!assessmentOpen(d)?'The assessment is not open yet.':'The assessment is available.'}</p><button ${ready?'':'disabled'} onclick="examRules()">Start assessment</button>`}</section>`}
-function examRules(){modal('Assessment rules',`<p>The exam has one question per screen and runs for a maximum of 10 minutes. You have 2 minutes per question. You cannot return to a previous question.</p><ul><li>Keep your camera on and remain in full screen.</li><li>Do not switch tabs, windows or screens. One warning is given; a second violation ends the exam.</li><li>Refreshing or closing the page is treated as a violation.</li><li>Your camera is shown live only; no images or video are recorded or stored.</li></ul><label><input id="consent" type="checkbox"> I understand and agree to the assessment rules.</label><div class="field"><label>Camera preview</label><video id="preview" class="camera" autoplay muted playsinline></video><div id="cameraMsg" class="muted">Camera permission is required to start.</div></div>`,[{label:'Cancel',cls:'ghost',run:()=>{stopCamera();closeModal()}},{label:'Enable camera',cls:'soft',run:enablePreview},{label:'Start exam',run:beginExam}]);}
-async function enablePreview(){try{const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('#preview').srcObject=stream;state.stream=stream;$('#cameraMsg').textContent='Camera is on.'}catch(e){$('#cameraMsg').textContent='Camera access was not granted.';toast('Enable camera access before starting.',true)}}async function beginExam(){if(!$('#consent')?.checked){toast('Confirm that you understand the rules.',true);return}if(!state.stream||!state.stream.getVideoTracks().some(t=>t.readyState==='live')){toast('Camera must be on before the exam starts.',true);return}try{const ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();state.audio=ac;await document.documentElement.requestFullscreen();const exam=await API('exam.start',{cameraReady:true});closeModal();state.exam=exam;showExam();installExamGuards()}catch(e){toast(e.message,true);stopCamera()}}
-function showExam(){const e=state.exam;if(!e)return;$('#view').innerHTML=`<div class="exam">${heading('Assessment in progress','Question '+(e.index+1)+' of '+e.questions.length)}<div class="examtop"><div>Question timer <span class="timer" id="qtimer">02:00</span><div class="progress" style="width:200px"><i id="qbar" style="width:100%"></i></div></div><div>Total timer <span class="timer" id="ttimer">10:00</span><div class="progress" style="width:200px"><i id="tbar" style="width:100%"></i></div></div><video id="examCamera" class="camera" autoplay muted playsinline></video></div><div id="examWarn" class="warning hidden"></div><section class="card" style="margin-top:16px"><div class="muted"></div><h2>${esc(e.questions[e.index]?.prompt||'')}</h2>${(e.questions[e.index]?.choices||[]).map(c=>`<label class="choice"><input type="radio" name="answer" value="${esc(c)}" ${e.answers?.[String(e.index)]===c?'checked':''}> ${esc(c)}</label>`).join('')}<div class="actions" style="justify-content:flex-end;margin-top:18px"><button onclick="nextExam()">${e.index===e.questions.length-1?'Submit':'Next'}</button></div></section></div>`;if(state.stream)$('#examCamera').srcObject=state.stream;startTimers()}
-async function startTimers(){clearInterval(state.timer);state.timer=setInterval(async()=>{if(!state.exam)return;const now=Date.now(),total=Math.max(0,Math.ceil((state.exam.endsAt-now)/1000)),qElapsed=Math.floor((now-state.exam.questionStartedAt)/1000),q=Math.max(0,120-qElapsed);$('#ttimer').textContent=fmt(total);$('#qtimer').textContent=fmt(q);$('#tbar').style.width=(total/600*100)+'%';$('#qbar').style.width=(q/120*100)+'%';if(total<=60&&!state.totalWarn){state.totalWarn=true;warn('One minute remains in the assessment.',true)}else if(q<=20&&!state.qWarn){state.qWarn=true;warn('20 seconds remain for this question.',false);state.warningTimer=setInterval(()=>beep(440,.25),700)}if(q===0)await advance(true);if(total===0)await finishExam('timeout')},250)}function fmt(n){return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`}function warn(s,priority){const w=$('#examWarn');w.textContent=s;w.classList.remove('hidden');if(priority){clearInterval(state.warningTimer);beep(880,.8)}}function beep(freq,dur){if(!state.audio)return;const o=state.audio.createOscillator(),g=state.audio.createGain();o.frequency.value=freq;o.connect(g);g.connect(state.audio.destination);g.gain.setValueAtTime(.12,state.audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,state.audio.currentTime+dur);o.start();o.stop(state.audio.currentTime+dur)}function stopQuestionWarning(){clearInterval(state.warningTimer);state.warningTimer=null;state.qWarn=false}
-async function persistAnswer(){const x=$('input[name=answer]:checked');await API('exam.answer',{attemptId:state.exam.attemptId,choice:x?.value||''})}async function advance(timeout=false){if(!state.exam)return;try{await persistAnswer();const e=await API('exam.next',{attemptId:state.exam.attemptId,timeout});stopQuestionWarning();if(e.finished)return finishDisplay(e);state.exam=e;showExam()}catch(err){if(err.message.includes('No active')||err.message.includes('Request failed'))await finishExam('timeout');else toast(err.message,true)}}async function nextExam(){await advance(false)}async function finishExam(reason){if(!state.exam)return;try{await persistAnswer()}catch{}try{const r=await API('exam.finish',{attemptId:state.exam.attemptId,reason});finishDisplay(r)}catch(e){toast(e.message,true)}}async function finishDisplay(r){clearInterval(state.timer);stopQuestionWarning();state.exam=null;removeExamGuards();stopCamera();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});modal('Assessment submitted',`<h2>Assessment finished</h2><p class="muted">Your assessment is being reviewed. Your Mentor will announce your grade to you.</p>`,[{label:'Continue',run:async()=>{closeModal();await load();go('home')}}])}
-function installExamGuards(){state.guardAt=0;const violation=reason=>{const now=Date.now();if(now-state.guardAt<900)return;state.guardAt=now;API('exam.violation',{attemptId:state.exam?.attemptId,reason}).then(x=>{if(x.violations>=2)finishExam('Not completed: rules violation');else{warn('Switching between screens is not allowed. Doing it again will end the exam immediately.',true);toast('First warning: remain in the exam.',true)}}).catch(()=>{});};state.handlers={vis:()=>{if(document.hidden)violation('tab hidden')},blur:()=>violation('window blur'),full:()=>{if(!document.fullscreenElement)violation('fullscreen exited')},track:()=>{if(state.stream&&!state.stream.getVideoTracks().some(t=>t.readyState==='live'))violation('camera stopped')},before:()=>{if(state.exam){navigator.sendBeacon?.(CONFIG.API_URL,new Blob([JSON.stringify({action:'exam.violation',token:state.token,attemptId:state.exam.attemptId,reason:'page closed'})],{type:'text/plain'}))}}};document.addEventListener('visibilitychange',state.handlers.vis);window.addEventListener('blur',state.handlers.blur);document.addEventListener('fullscreenchange',state.handlers.full);state.stream?.getVideoTracks().forEach(t=>t.addEventListener('ended',state.handlers.track));window.addEventListener('beforeunload',state.handlers.before)}function removeExamGuards(){if(!state.handlers)return;document.removeEventListener('visibilitychange',state.handlers.vis);window.removeEventListener('blur',state.handlers.blur);document.removeEventListener('fullscreenchange',state.handlers.full);window.removeEventListener('beforeunload',state.handlers.before);state.handlers=null}function stopCamera(){if(state.stream)state.stream.getTracks().forEach(t=>t.stop());state.stream=null;clearInterval(state.timer);stopQuestionWarning()}
-function listAnnouncements(items){if(!items?.length)return '<div class="empty">No announcements yet.</div>';const now=Date.now();return items.map(x=>{const stamp=new Date(x.createdAt).getTime(),fresh=Number.isFinite(stamp)&&now-stamp<86400000,body=String(x.body||''),long=body.length>320;return `<article class="announcement ${x.important?'important':''}"><div class="announcement-head"><span aria-hidden="true">📣</span><h3 class="announcement-title">${esc(x.title)}</h3>${x.important?'<span class="important-badge">Important</span>':''}${fresh?'<span class="new-badge">NEW</span>':''}<span class="badge target">${esc(x.target)}</span></div><div class="announcement-meta">${esc(x.authorName||x.authorRole||'Admin')} · ${esc(Number.isFinite(stamp)?new Date(stamp).toLocaleString():'')}</div>${long?`<details><summary>Read more</summary><p class="announcement-body">${esc(body)}</p></details>`:`<p class="announcement-body">${esc(body)}</p>`}</article>`}).join('')}function mentorHome(){const ts=state.data.tutors;$('#view').innerHTML=heading('My tutor group','Progress for tutors assigned to you.')+stats({'Tutors':ts.length,'Passed':ts.filter(t=>t.status==='Passed').length,'In progress':ts.filter(t=>t.status==='In Progress').length,'Not started':ts.filter(t=>t.status==='Not Started Yet').length})+`<div class="toolbar"><input id="search" placeholder="Search name or Tutor ID"><select id="statusFilter"><option value="">All statuses</option>${['Passed','In Progress','Withdrawn','Not Started Yet','Failed'].map(x=>`<option>${x}</option>`).join('')}</select></div><div id="mentorTable"></div>`;const draw=()=>{const q=$('#search').value.toLowerCase(),f=$('#statusFilter').value,rows=ts.filter(t=>(!f||t.status===f)&&(`${t.name} ${t.id}`.toLowerCase().includes(q)));$('#mentorTable').innerHTML=table(['Tutor','Track','Type','Status','Progress',''],rows.map(t=>[esc(t.name),esc(t.track),esc(t.type),badge(t.status),progress(progressPct(t.progress)),`<button class="soft" onclick="mentorDetail('${esc(t.id)}')">View details</button>`]))};$('#search').oninput=draw;$('#statusFilter').onchange=draw;draw()}function progressPct(p){const total=Number(p.videoCount||0),done=Math.min(total,JSON.parse(p.videoIds||'[]').length);return Math.round((done+(p.assessmentState==='finished'?1:0))/(total+1)*100)}function mentorDetail(id){const t=state.data.tutors.find(x=>x.id===id);if(!t)return;modal('Tutor details',`<div class="profilegrid">${Object.entries(t).filter(([k])=>!['progress','nid'].includes(k)).map(([k,v])=>`<div class="kv"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div><p style="margin-top:12px">Progress ${progress(progressPct(t.progress))}</p><p>Completed videos: ${esc(JSON.parse(t.progress.videoIds||'[]').length)} / ${esc(t.progress.videoCount||0)}</p><p>Assessment score: ${esc(t.progress.score??'Not scored')}%</p><p>Violations: ${esc(t.progress.violations||0)}</p>`,[{label:'Close',cls:'ghost',run:closeModal}])}
-function announceUI(){const d=state.data;$('#view').innerHTML=heading('Announcements','Updates from your Mentor and Admin.')+`<section class="card">${listAnnouncements(d.announcements)}</section>`}function table(headers,rows){return rows.length?`<div class="tablebox"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty card">No records found.</div>'}
-function adminPage(v){if(v==='home')return adminHome();if(v==='tutors')return adminTutors();if(v==='mentors')return adminMentors();if(v==='tracks')return adminTracks();if(v==='videos')return adminVideos();if(v==='questions')return adminQuestions();if(v==='settings')return adminSettings();if(v==='announcements')return adminAnnouncements()}
-function adminHome(){const a=state.data.analytics;$('#view').innerHTML=heading('Admin overview','Training activity across all tutors.',`<button class="soft" onclick="exportCsv()">Export CSV</button>`)+stats({'Total tutors':a.total,'Passed':a.status.Passed||0,'In progress':a.status['In Progress']||0,'Not started':a.status['Not Started Yet']||0,'Failed':a.status.Failed||0,'Withdrawn':a.status.Withdrawn||0,'Average score':a.averageScore+'%','Pass rate':a.passRate+'%'})+`<section class="card"><h2>Overall progress ${a.progress}%</h2>${progress(a.progress)}<div class="grid columns" style="margin-top:18px"><div><h3>By track</h3>${Object.entries(a.tracks).map(([k,n])=>`<p>${esc(k)} <b style="float:right">${n}</b></p>`).join('')}</div><div><h3>By Mentor</h3>${Object.entries(a.mentors).map(([k,n])=>`<p>${esc(a.mentorNames?.[k]||k)} <b style="float:right">${n}</b></p>`).join('')}</div></div><p class="muted">Rule violations: ${a.violations}</p></section>`}
-function adminTutorDetail(id){const t=state.data.tutors.find(x=>x.id===id);if(!t)return;const a=(state.data.assessmentDetails||[]).find(x=>x.tutorId===id),p=t.progress||{},videos=JSON.parse(p.videoIds||'[]');modal('Tutor details',`<div class="profilegrid">${Object.entries({'Tutor ID':t.id,'Name':t.name,'Personal email':t.email,'NID':t.nid,'Mentor':state.data.mentors.find(m=>m.id===t.mentorId)?.name||'—','Track':t.track,'Level':t.level,'Tutor type':t.type,'Status':t.status}).map(([k,v])=>`<div class="kv"><small>${esc(k)}</small><b>${esc(v||'—')}</b></div>`).join('')}</div><hr><h3>Training and assessment</h3><p>Completed video IDs: ${videos.length}</p><p>Assessment result: ${esc(a?.result||'Not completed')}</p><p>Assessment score: ${a?esc(a.percent)+'%':'Not scored'}</p><p>Rule violations: ${esc(a?.violations??p.violations??0)}</p>${a?.violationFlag?`<p class="warning">${esc(a.violationFlag)}</p>`:''}`,[{label:'Close',cls:'ghost',run:closeModal}])}
-function adminTutors(){const d=state.data;$('#view').innerHTML=heading('Tutors','Add and manage tutor accounts.',`<button onclick="tutorEditor()">Add tutor</button><button class="soft" onclick="bulkImport('tutors')">Bulk import</button><button class="secondary" onclick="resetSelected()">Reset progress</button>`)+`<div class="toolbar"><input id="adminSearch" placeholder="Search tutor name or ID"><select id="adminStatus"><option value="">All statuses</option>${['Not Started Yet','In Progress','Passed','Failed','Withdrawn'].map(x=>`<option>${x}</option>`).join('')}</select><select id="trackFilter"><option value="">All tracks</option>${d.tracks.map(t=>`<option>${esc(t.name)}</option>`).join('')}</select></div><div id="tutorTable"></div>`;const draw=()=>{const q=$('#adminSearch').value.toLowerCase(),f=$('#adminStatus').value,tr=$('#trackFilter').value,rows=d.tutors.filter(t=>(!f||t.status===f)&&(!tr||t.track===tr)&&(`${t.name} ${t.id}`.toLowerCase().includes(q)));$('#tutorTable').innerHTML=`<div class="tablebox"><table><thead><tr><th><input type="checkbox" onchange="document.querySelectorAll('.pick').forEach(x=>x.checked=this.checked)"></th><th>Name</th><th>Tutor ID</th><th>NID</th><th>Mentor</th><th>Track</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(t=>`<tr><td><input class="pick" type="checkbox" value="${esc(t.id)}"></td><td>${esc(t.name)}</td><td>${esc(t.id)}</td><td>${esc(t.nid)}</td><td>${esc(d.mentors.find(m=>m.id===t.mentorId)?.name||'—')}</td><td>${esc(t.track)}</td><td>${esc(t.type)}</td><td>${badge(t.status)}</td><td><div class="actions"><button class="soft" onclick="adminTutorDetail('${esc(t.id)}')">Details</button><button class="soft" onclick="tutorEditor('${esc(t.id)}')">Edit</button>${t.status==='Withdrawn'?`<button onclick="reactivate('${esc(t.id)}')">Reactivate</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`};$('#adminSearch').oninput=draw;$('#adminStatus').onchange=draw;$('#trackFilter').onchange=draw;draw()}async function tutorEditor(id=''){const d=state.data,t=d.tutors.find(x=>x.id===id)||{};modal(id?'Edit Tutor':'Add Tutor',`<div class="profilegrid"><div class="field"><label>Tutor ID (optional; leave blank to generate)</label><input id="f_id" value="${esc(t.id||'')}" ${id?'disabled':''}></div><div class="field"><label>Tutor name</label><input id="f_name" value="${esc(t.name||'')}"></div><div class="field"><label>Personal email</label><input id="f_email" type="email" value="${esc(t.email||'')}"></div><div class="field"><label>NID (14 digits)</label><input id="f_nid" maxlength="14" value="${esc(t.nid||'')}"></div><div class="field"><label>Mentor</label><select id="f_mentor"><option value="">Unassigned</option>${d.mentors.map(m=>`<option value="${esc(m.id)}" ${m.id===t.mentorId?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div><div class="field"><label>Track</label><select id="f_track">${d.tracks.map(x=>`<option ${x.name===t.track?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="field"><label>iSchool Dashboard account</label><input id="f_dash" value="${esc(t.dashboardAccount||'')}"></div><div class="field"><label>Tutor type</label><select id="f_type"><option ${t.type!=='Cover'?'selected':''}>Main</option><option ${t.type==='Cover'?'selected':''}>Cover</option></select></div></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Save tutor',run:async()=>{try{await admin('saveTutor',{row:{id:id||$('#f_id').value,createNew:!id,nid:$('#f_nid').value,name:$('#f_name').value,email:$('#f_email').value,mentorId:$('#f_mentor').value,track:$('#f_track').value,dashboardAccount:$('#f_dash').value,type:$('#f_type').value}});closeModal();await load();go('tutors');toast('Tutor saved.')}catch(e){toast(e.message,true)}}}])}
-function adminMentors(){const d=state.data;$('#view').innerHTML=heading('Mentors','Create and manage Mentor accounts.',`<button onclick="mentorEditor()">Add Mentor</button><button class="soft" onclick="bulkImport('mentors')">Bulk import</button>`)+table(['Mentor ID','Mentor name','Status','Actions'],d.mentors.map(m=>[esc(m.id),esc(m.name),m.active?'Active':'Inactive',`<button class="soft" onclick="mentorEditor('${esc(m.id)}')">Edit</button> <button class="ghost" onclick="resetMentor('${esc(m.id)}')">Reset password</button>`]))}async function mentorEditor(id=''){const m=state.data.mentors.find(x=>x.id===id)||{};modal(id?'Edit Mentor':'Add Mentor',`<div class="field"><label>Mentor ID (optional; leave blank to generate)</label><input id="mId" value="${esc(m.id||'')}" ${id?'disabled':''}></div><div class="field"><label>Mentor name</label><input id="mName" value="${esc(m.name||'')}"></div><div class="field"><label>${id?'New password (optional)':'Initial password (optional)'}</label><input id="mPass" type="password"></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Save',run:async()=>{try{await admin('saveMentor',{row:{id:id||$('#mId').value,createNew:!id,name:$('#mName').value,password:$('#mPass').value||undefined}});closeModal();await load();go('mentors')}catch(e){toast(e.message,true)}}}])}async function resetMentor(id){modal('Reset Mentor password',`<div class="field"><label>New password (at least 10 characters)</label><input type="password" id="newPass"></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Reset password',run:async()=>{try{await admin('resetMentorPassword',{id,password:$('#newPass').value});closeModal();toast('Password reset.')}catch(e){toast(e.message,true)}}}])}
-function adminTracks(){const d=state.data;$('#view').innerHTML=heading('Tracks & links','Update level, materials, passing score, question count and shared links.')+table(['Track','Level','Passing %','Questions','Material'],d.tracks.map(t=>[esc(t.name),esc(t.level),esc(t.passingPercent),esc(t.questionCount),`<button class="soft" onclick='trackEditor(${JSON.stringify(t).replaceAll("'","&#39;")})'>Edit</button>`]))+`<section class="card" style="margin-top:16px"><h2>Shared links</h2><div class="actions"><button onclick="linkEditor('dashboard')">iSchool Dashboard link</button><button class="secondary" onclick="linkEditor('handbook')">Instructor Handbook link</button></div></section>`}async function trackEditor(t){modal('Edit track',`<p><b>${esc(t.name)}</b></p><div class="profilegrid"><div class="field"><label>Level number</label><input id="trLevel" type="number" value="${esc(t.level)}"></div><div class="field"><label>Passing percentage</label><input id="trPass" type="number" min="0" max="100" value="${esc(t.passingPercent)}"></div><div class="field"><label>Question count</label><input id="trCount" type="number" min="1" value="${esc(t.questionCount)}"></div><div class="field"><label>Material HTTPS link</label><input id="trLink" value="${esc(t.materialLink)}"></div></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Save',run:async()=>{try{await admin('saveTrack',{row:{...t,level:$('#trLevel').value,passingPercent:$('#trPass').value,questionCount:$('#trCount').value,materialLink:$('#trLink').value}});closeModal();await load();go('tracks')}catch(e){toast(e.message,true)}}}])}async function linkEditor(key){modal('Set '+key+' link',`<div class="field"><label>HTTPS URL</label><input id="linkUrl" value="${esc(state.data.links[key]||'')}"></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Save link',run:async()=>{try{await admin('saveLink',{row:{key,label:key,url:$('#linkUrl').value}});closeModal();await load()}catch(e){toast(e.message,true)}}}])}
-function adminVideos(){const d=state.data;$('#view').innerHTML=heading('Training videos','Order videos and assign them to tracks.',`<button onclick="videoEditor()">Add video</button>`)+table(['Order','Title','Link','Tracks','Actions'],d.videos.map(v=>[esc(v.order),esc(v.title),`<a href="${esc(v.link)}" target="_blank">Open</a>`,esc(v.tracks),`<button class="soft" onclick='videoEditor(${JSON.stringify(v).replaceAll("'","&#39;")})'>Edit</button> <button class="danger" onclick="deleteRecord('deleteVideo','${esc(v.id)}')">Delete</button>`]))}async function videoEditor(v={}){modal(v.id?'Edit video':'Add video',`<div class="field"><label>Title</label><input id="vTitle" value="${esc(v.title||'')}"></div><div class="field"><label>YouTube unlisted / Google Drive HTTPS link</label><input id="vLink" value="${esc(v.link||'')}"></div><div class="field"><label>Secret completion code ${v.id?'(leave blank to keep current)':''}</label><input id="vCode" type="password"></div><div class="field"><label>Target tracks (comma separated exact names, or * for all)</label><textarea id="vTracks">${esc((v.tracks||'*').replaceAll('|',', '))}</textarea></div><div class="field"><label>Order</label><input id="vOrder" type="number" value="${esc(v.order||1)}"></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Save video',run:async()=>{try{const ts=$('#vTracks').value.trim()==='*'?'*':$('#vTracks').value.split(',').map(s=>s.trim()).join('|');await admin('saveVideo',{row:{id:v.id,title:$('#vTitle').value,link:$('#vLink').value,code:$('#vCode').value,tracks:ts,order:$('#vOrder').value}});closeModal();await load();go('videos')}catch(e){toast(e.message,true)}}}])}
-function adminQuestions(){const d=state.data;$('#view').innerHTML=heading('Question bank','Correct answers are shown to Admins only.',`<button onclick="questionEditor()">Add question</button><button class="soft" onclick="bulkImport('questions')">Bulk import</button>`)+table(['Track','Prompt','Actions'],d.questions.map(q=>[esc(q.track),esc(q.prompt),`<button class="soft" onclick='questionEditor(${JSON.stringify(q).replaceAll("'","&#39;")})'>Edit</button> <button class="danger" onclick="deleteRecord('deleteQuestion','${esc(q.id)}')">Delete</button>`]))}async function questionEditor(q={}){let choices=[];try{choices=JSON.parse(q.choices||'[]')}catch{}modal(q.id?'Edit question':'Add question',`<div class="field"><label>Track</label><select id="qTrack">${state.data.tracks.map(t=>`<option ${q.track===t.name?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div><div class="field"><label>Question</label><textarea id="qPrompt">${esc(q.prompt||'')}</textarea></div><div class="field"><label>Answer choices (one per line)</label><textarea id="qChoices">${esc(choices.join('\n'))}</textarea></div><div class="field"><label>Correct answer (must match one choice)</label><input id="qAnswer" type="text" autocomplete="off" required value="${esc(q.answer||'')}"></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Save',run:async()=>{try{const options=$('#qChoices').value.split('\n').map(x=>x.trim()).filter(Boolean),answer=$('#qAnswer').value.trim();if(!answer)return toast('Correct answer is required.',true);if(!options.includes(answer))return toast('Correct answer must exactly match an option.',true);await admin('saveQuestion',{row:{id:q.id,track:$('#qTrack').value,prompt:$('#qPrompt').value,choices:options,answer}});closeModal();await load();go('questions')}catch(e){toast(e.message,true)}}}])}function adminSettings(){const s=state.data.settings;$('#view').innerHTML=heading('Features & assessment','Control dashboard features and assessment availability.')+`<section class="card"><h2>Feature toggles</h2><div class="grid columns">${['videos','assessment','announcements'].map(k=>`<label class="choice"><input type="checkbox" ${s['feature_'+k]===true||s['feature_'+k]==='true'?'checked':''} onchange="setFeature('feature_${k}',this.checked)"> ${k}</label>`).join('')}</div></section><section class="card" style="margin-top:16px"><h2>Assessment access</h2><label class="choice"><input type="checkbox" ${s.assessment_open===true||s.assessment_open==='true'?'checked':''} onchange="admin('setAssessment',{open:this.checked}).then(load).catch(e=>toast(e.message,true))"> Open globally</label>${state.data.tracks.map(t=>`<label class="choice"><input type="checkbox" ${s['assessment_track_'+t.name]===true||s['assessment_track_'+t.name]==='true'?'checked':''} onchange="setTrackAssessment('${esc(t.name)}',this.checked)"> Open for ${esc(t.name)}</label>`).join('')}</section><section class="card" style="margin-top:16px"><h2>Bulk progress reset</h2><button class="secondary" onclick="resetAll()">Reset selected tutors from Tutors</button></section>`}async function setFeature(key,value){try{await admin('setSetting',{key,value});await load();go('settings')}catch(e){toast(e.message,true)}}async function setTrackAssessment(track,open){try{await admin('setAssessment',{track,open});await load();go('settings')}catch(e){toast(e.message,true)}}
-async function publishAnnouncement(){try{const target=$('#annTarget').value;await admin('announce',{row:{title:$('#annTitle').value,body:$('#annBody').value,target,important:$('#annImportant').checked}});await load();go('announcements');toast('Announcement published.')}catch(e){toast(e.message,true)}}function adminAnnouncements(){const d=state.data;$('#view').innerHTML=heading('Announcements','Publish an update to the selected audience.')+`<section class="card"><div class="profilegrid"><div class="field"><label>Title</label><input id="annTitle" maxlength="200"></div><div class="field"><label>Audience</label><select id="annTarget"><option>All</option><option>Tutors</option><option>Mentors</option></select></div></div><div class="field"><label>Message</label><textarea id="annBody" maxlength="4000"></textarea></div><label class="choice"><input id="annImportant" type="checkbox"> Mark as important</label><button onclick="publishAnnouncement()">Publish announcement</button></section><section class="card" style="margin-top:16px"><h2>Recent announcements</h2>${listAnnouncements(d.announcements)}</section>`}
-function admin(action,extra={}){return API('admin',{adminAction:action,...extra})}async function deleteRecord(action,id){modal('Confirm delete','<p>This record will be removed.</p>',[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Delete',cls:'danger',run:async()=>{try{await admin(action,{id});closeModal();await load();go(action.includes('Video')?'videos':'questions')}catch(e){toast(e.message,true)}}}])}async function reactivate(id){try{await admin('reactivate',{id});await load();go('tutors')}catch(e){toast(e.message,true)}}function selectedIds(){return [...document.querySelectorAll('.pick:checked')].map(x=>x.value)}async function resetSelected(){const ids=selectedIds();if(!ids.length)return toast('Select at least one tutor.',true);modal('Reset progress',`<p>Reset videos, assessment and violations for ${ids.length} tutor(s)? Existing attempts remain in history.</p>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Reset progress',cls:'secondary',run:async()=>{try{await admin('resetProgress',{ids});closeModal();await load();go('tutors');toast('Progress reset.')}catch(e){toast(e.message,true)}}}])}function resetAll(){const ids=selectedIds();resetSelected()}
-async function bulkImport(kind){const schema=kind==='questions'?'Questions: track, prompt, choices (array), answer.':kind==='mentors'?'Mentors: optional id, name, password.':'Tutors: optional id, name, nid, email, mentorId, track, dashboardAccount, type.';modal('Bulk import '+kind,`<p>Paste a JSON array. ${schema}</p><div class="field"><label>JSON rows</label><textarea id="bulkJson" style="min-height:180px"></textarea></div>`,[{label:'Cancel',cls:'ghost',run:closeModal},{label:'Import',run:async()=>{try{const rows=JSON.parse($('#bulkJson').value);const action=kind==='tutors'?'importTutors':kind==='mentors'?'importMentors':'saveQuestionBulk';await admin(action,{rows});closeModal();await load();go(kind==='questions'?'questions':kind);toast('Import complete.')}catch(e){toast(e.message,true)}}}])}async function exportCsv(){try{const x=await admin('export'),rows=[['Metric','Value'],['Total tutors',x.total],...Object.entries(x.status),['Average score',x.averageScore],['Pass rate',x.passRate],['Rule violations',x.violations],['Overall progress',x.progress]];const csv=rows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='tutor-dashboard-analytics.csv';a.click();URL.revokeObjectURL(a.href)}catch(e){toast(e.message,true)}}
-</script><script>
-// Mentor progress uses this tutor's assigned active videos, not the number of all tracks.
-window.progressPct=function(p){const total=Number(p.videoCount||0);const done=Math.min(total,Number(p.completedVideoCount??JSON.parse(p.videoIds||'[]').length));return Math.round((done+(p.assessmentState==='finished'?1:0))/(total+1)*100);};
-const originalAdminHome=window.adminHome;
-window.adminHome=function(){const a=state.data.analytics,counts=a.mentors,named={};Object.entries(counts).forEach(([id,n])=>named[a.mentorNames?.[id]||id]=n);a.mentors=named;originalAdminHome();a.mentors=counts;};
-</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#056fec" />
+    <title>Tutor Training Dashboard</title>
+    <!-- CONFIG: paste the deployed Apps Script Web App URL below; keep brand assets in logos/. -->
+    <script>
+      const CONFIG = {
+        API_URL:
+          "https://script.google.com/macros/s/AKfycbxnZNvlnJVTALWKnWfHwBiHZT3DfS3HwRAD4attKLpNleLCwqIfhJcymOTIDRkNrG6mIQ/exec",
+        LOGOS: { mcit: "mcit.png", decp: "decp.png", ischool: "ischool.png" },
+        COLORS: {
+          blue: "#056fec",
+          orange: "#ff7f1c",
+          yellow: "#fed701",
+          black: "#000000",
+        },
+        QUESTION_SECONDS: 120,
+        TOTAL_SECONDS: 600,
+      };
+    </script>
+    <style>
+      :root {
+        --blue: #056fec;
+        --orange: #ff7f1c;
+        --yellow: #fed701;
+        --black: #000;
+        --ink: #172033;
+        --muted: #667085;
+        --line: #e5eaf1;
+        --surface: #fff;
+        --canvas: #f5f7fb;
+        --green: #14804a;
+        --red: #c03535;
+        --shadow: 0 10px 30px #132b4a12;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font:
+          15px/1.5 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 15px;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+      }
+      button:hover {
+        filter: brightness(0.95);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .secondary {
+        background: var(--orange);
+        color: #000;
+      }
+      .soft {
+        background: #eaf2ff;
+        color: var(--blue);
+      }
+      .danger {
+        background: #fee;
+        color: #9e2525;
+      }
+      .ghost {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .wrap {
+        max-width: 1440px;
+        margin: auto;
+        padding: 24px;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logos {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        padding: 8px 12px;
+        border-radius: 12px;
+      }
+      .logos img {
+        width: auto;
+        height: 42px;
+        max-width: 120px;
+        object-fit: contain;
+      }
+      .login {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 15% 12%, #dbeaff 0, transparent 30%),
+          var(--canvas);
+      }
+      .login-card {
+        background: #fff;
+        width: min(460px, 100%);
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+        margin: 14px 0;
+      }
+      .field label {
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .field input,
+      .field select,
+      .field textarea,
+      .toolbar input,
+      .toolbar select {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #d8dee9;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+      }
+      .field textarea {
+        min-height: 95px;
+        resize: vertical;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        padding: 4px;
+        background: #f0f3f8;
+        border-radius: 11px;
+        margin: 18px 0;
+      }
+      .tabs button {
+        flex: 1;
+        background: transparent;
+        color: #667085;
+      }
+      .tabs button.active {
+        background: #fff;
+        color: var(--blue);
+        box-shadow: 0 1px 5px #0001;
+      }
+      .top {
+        height: 74px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .brand h2 {
+        margin: 0;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 235px 1fr;
+        min-height: calc(100vh - 74px);
+      }
+      aside {
+        background: var(--black);
+        padding: 18px 12px;
+        color: #fff;
+      }
+      .nav {
+        display: grid;
+        gap: 5px;
+        position: sticky;
+        top: 92px;
+      }
+      .nav button {
+        background: transparent;
+        color: #c9d1df;
+        text-align: left;
+        font-weight: 600;
+      }
+      .nav button.active,
+      .nav button:hover {
+        background: #ffffff18;
+        color: #fff;
+      }
+      .main {
+        padding: 24px;
+        min-width: 0;
+      }
+      .heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      .heading h1 {
+        margin-bottom: 4px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 18px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+      .stat strong {
+        display: block;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      .stat span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .badge {
+        display: inline-flex;
+        padding: 4px 9px;
+        border-radius: 20px;
+        background: #eef2f7;
+        color: #475467;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .badge.Passed {
+        background: #e4f7ec;
+        color: #146c3b;
+      }
+      .badge.Failed,
+      .badge.Withdrawn {
+        background: #ffe8e6;
+        color: #a12d25;
+      }
+      .badge.In.Progress {
+        background: #fff2d9;
+        color: #855300;
+      }
+      .badge.Not.Started.Yet {
+        background: #edf2f8;
+        color: #475467;
+      }
+      .progress {
+        height: 9px;
+        background: #e7ecf4;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .progress i {
+        height: 100%;
+        display: block;
+        background: var(--yellow);
+        border-radius: 10px;
+      }
+      .tablebox {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 700px;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+      }
+      th {
+        background: #f8fafc;
+        color: #475467;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      td {
+        font-size: 14px;
+      }
+      tr:last-child td {
+        border: 0;
+      }
+      .toolbar {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 0 0 13px;
+      }
+      .toolbar input {
+        max-width: 280px;
+      }
+      .actions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .toast {
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        z-index: 30;
+        padding: 13px 17px;
+        background: #162033;
+        color: #fff;
+        border-radius: 11px;
+        box-shadow: var(--shadow);
+        max-width: min(420px, 90vw);
+      }
+      .toast.error {
+        background: #9f2e2e;
+      }
+      .empty {
+        padding: 35px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #0b1425a6;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+      }
+      .modal > section {
+        background: #fff;
+        border-radius: 16px;
+        padding: 22px;
+        width: min(650px, 100%);
+        max-height: 90vh;
+        overflow: auto;
+      }
+      .modalfoot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .profilegrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kv {
+        padding: 10px;
+        background: #f7f9fc;
+        border-radius: 8px;
+      }
+      .kv small {
+        display: block;
+        color: var(--muted);
+      }
+      .video {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .video:last-child {
+        border: 0;
+      }
+      .exam {
+        max-width: 900px;
+        margin: auto;
+      }
+      .examtop {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        position: sticky;
+        top: 74px;
+        background: var(--canvas);
+        padding: 10px 0;
+        z-index: 3;
+      }
+      .timer {
+        font-variant-numeric: tabular-nums;
+        font-weight: 900;
+      }
+      .camera {
+        width: 128px;
+        border-radius: 12px;
+        background: #000;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+      }
+      .warning {
+        background: #fff3c4;
+        border: 1px solid #efc644;
+        color: #5a4700;
+        padding: 10px 14px;
+        border-radius: 10px;
+      }
+      .choice {
+        display: block;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin: 10px 0;
+        cursor: pointer;
+      }
+      .choice:has(input:checked) {
+        border-color: var(--blue);
+        background: #eef5ff;
+      }
+      .noprint {
+        display: block;
+      }
+      @media (max-width: 850px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          padding: 8px;
+          overflow: auto;
+        }
+        .nav {
+          position: static;
+          display: flex;
+          min-width: max-content;
+        }
+        .nav button {
+          text-align: center;
+          padding: 9px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .top {
+          padding: 0 12px;
+        }
+        .logos img {
+          height: 32px;
+          max-width: 88px;
+        }
+        .main {
+          padding: 17px;
+        }
+        .wrap {
+          padding: 14px;
+        }
+      }
+      @media (max-width: 560px) {
+        .columns {
+          grid-template-columns: 1fr;
+        }
+        .heading {
+          display: block;
+        }
+        .heading > .actions {
+          margin-top: 12px;
+        }
+        .top .brand h2 {
+          font-size: 15px;
+        }
+        .logos {
+          gap: 5px;
+          padding: 5px;
+        }
+        .logos img {
+          height: 26px;
+          max-width: 65px;
+        }
+        .stats {
+          gap: 9px;
+        }
+        .card {
+          padding: 14px;
+        }
+        .profilegrid {
+          grid-template-columns: 1fr;
+        }
+        .examtop {
+          top: 70px;
+          flex-wrap: wrap;
+        }
+        .camera {
+          width: 85px;
+        }
+      }
+      .badge.Passed {
+        background: #e4f7ec;
+        color: #146c3b;
+      }
+      .badge.In-Progress {
+        background: #fff2d9;
+        color: #855300;
+      }
+      .badge.Not-Started-Yet {
+        background: #edf2f8;
+        color: #475467;
+      }
+      .badge.target {
+        background: #edf2f8;
+        color: #475467;
+      }
+      .refreshing .spin {
+        display: inline-block;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .user-menu {
+        position: relative;
+      }
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 12px 6px 6px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 2px 8px #16203312;
+        transition: box-shadow 0.2s;
+      }
+      .user-chip:hover {
+        box-shadow: 0 5px 16px #16203322;
+      }
+      .user-avatar {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 900;
+      }
+      .user-meta {
+        text-align: left;
+        max-width: 190px;
+      }
+      .user-name {
+        display: block;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 800;
+      }
+      .role-pill {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 12px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .role-pill.admin {
+        background: #000;
+        color: var(--yellow);
+      }
+      .role-pill.mentor {
+        background: var(--orange);
+        color: #000;
+      }
+      .account-menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        min-width: 180px;
+        padding: 7px;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        z-index: 12;
+      }
+      .account-menu button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: #fff;
+        color: var(--ink);
+      }
+      .account-menu button:hover {
+        background: #f4f7fb;
+      }
+      .announcement {
+        position: relative;
+        padding: 16px 18px 16px 22px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #fff;
+        margin: 12px 0;
+        overflow: hidden;
+      }
+      .announcement:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background: var(--blue);
+      }
+      .announcement.important:before {
+        background: var(--orange);
+      }
+      .announcement-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .announcement-title {
+        font-weight: 850;
+        font-size: 17px;
+        margin: 0;
+      }
+      .announcement-date,
+      .announcement-meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .new-badge {
+        background: var(--yellow);
+        color: #000;
+        border-radius: 10px;
+        padding: 2px 7px;
+        font-size: 10px;
+        font-weight: 900;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .important-badge {
+        background: var(--orange);
+        color: #000;
+        border-radius: 10px;
+        padding: 2px 7px;
+        font-size: 10px;
+        font-weight: 900;
+      }
+      @keyframes pulse {
+        50% {
+          box-shadow: 0 0 0 4px #fed70144;
+        }
+      }
+      .announcement-body {
+        white-space: pre-wrap;
+        margin: 8px 0;
+      }
+      .announcement details summary {
+        cursor: pointer;
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .announcement details[open] summary {
+        margin-bottom: 7px;
+      }
+      @media (max-width: 560px) {
+        .user-meta {
+          display: none;
+        }
+        .user-chip {
+          padding: 4px;
+        }
+        .user-avatar {
+          width: 36px;
+          height: 36px;
+        }
+        .top .brand h2 {
+          display: none;
+        }
+      }
+      @media print {
+        aside,
+        .top,
+        .noprint,
+        button {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        .shell {
+          display: block;
+        }
+        .main {
+          padding: 0;
+        }
+        .card {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="login" class="login">
+      <div class="login-card">
+        <div class="logos" style="justify-content: center; margin-bottom: 22px">
+          <img
+            src="mcit.png"
+            alt="Ministry of Communications and Information Technology"
+          /><img src="decp.png" alt="Digital Egypt Cubs" /><img
+            src="ischool.png"
+            alt="iSchool"
+          />
+        </div>
+        <h1>Tutor Training Dashboard</h1>
+        <p class="muted">Sign in to continue to your training workspace.</p>
+        <div class="tabs">
+          <button class="active" data-role="tutor">Tutor</button
+          ><button data-role="mentor">Mentor</button
+          ><button data-role="admin">Admin</button>
+        </div>
+        <form id="loginForm">
+          <div id="loginFields"></div>
+          <button style="width: 100%; margin-top: 8px">Sign in</button>
+        </form>
+        <p class="muted" style="font-size: 12px; margin: 15px 0 0">
+          Your information is protected by role based access.
+        </p>
+      </div>
+    </div>
+    <div id="app" class="hidden">
+      <header class="top">
+        <div class="brand">
+          <div class="logos">
+            <img src="mcit.png" alt="MCIT" /><img
+              src="decp.png"
+              alt="Digital Egypt Cubs"
+            /><img src="ischool.png" alt="iSchool" />
+          </div>
+          <h2>Tutor Dashboard</h2>
+        </div>
+        <div class="actions">
+          <button class="ghost" id="refreshBtn" onclick="refreshDashboard()">
+            <span class="spin">↻</span> <span id="refreshLabel">Refresh</span>
+          </button>
+          <div class="user-menu">
+            <button
+              id="who"
+              class="user-chip"
+              aria-haspopup="true"
+              aria-expanded="false"
+              onclick="toggleAccountMenu()"
+            >
+              <span id="userAvatar" class="user-avatar"></span
+              ><span class="user-meta"
+                ><span id="userName" class="user-name" dir="auto"></span
+                ><span id="userRole" class="role-pill"></span
+              ></span>
+            </button>
+            <div id="accountMenu" class="account-menu hidden">
+              <button
+                id="resetAdminPassword"
+                class="hidden"
+                onclick="openAdminPasswordModal()"
+              >
+                Reset Password</button
+              ><button id="logout">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="shell">
+        <aside><nav class="nav" id="nav"></nav></aside>
+        <main class="main" id="view">
+          <div class="empty">Loading your dashboard…</div>
+        </main>
+      </div>
+    </div>
+    <div id="modal" class="modal hidden">
+      <section>
+        <div id="modalBody"></div>
+        <div class="modalfoot" id="modalFoot"></div>
+      </section>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+    <video id="camera" class="hidden" autoplay muted playsinline></video
+    ><audio id="audio"></audio>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          ),
+        state = {
+          role: "tutor",
+          data: null,
+          token: sessionStorage.getItem("td_token") || "",
+          view: "",
+          exam: null,
+          stream: null,
+          timer: null,
+          warningTimer: null,
+          sort: {},
+          pending: 0,
+        };
+      async function syncRefreshButton() {
+        const b = $("#refreshBtn");
+        if (!b) return;
+        b.disabled = state.pending > 0;
+        b.classList.toggle("refreshing", state.pending > 0);
+        $("#refreshLabel").textContent = state.pending
+          ? "Refreshing…"
+          : "Refresh";
+      }
+      const API = async (action, extra = {}) => {
+        if (!CONFIG.API_URL || CONFIG.API_URL.includes("PASTE_"))
+          throw Error("Set CONFIG.API_URL in index.html first.");
+        state.pending++;
+        syncRefreshButton();
+        try {
+          const r = await fetch(CONFIG.API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action, token: state.token, ...extra }),
+          });
+          const x = await r.json();
+          if (!x.ok) throw Error(x.error || "Request failed");
+          return x.data;
+        } finally {
+          state.pending = Math.max(0, state.pending - 1);
+          syncRefreshButton();
+        }
+      };
+      function toast(s, bad = false) {
+        const e = $("#toast");
+        e.textContent = s;
+        e.className = "toast" + (bad ? " error" : "");
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => e.classList.add("hidden"), 3600);
+      }
+      function modal(title, body, buttons) {
+        $("#modalBody").innerHTML = `<h2>${esc(title)}</h2>${body}`;
+        $("#modalFoot").innerHTML = "";
+        buttons.forEach((b) => {
+          const x = document.createElement("button");
+          x.textContent = b.label;
+          x.className = b.cls || "";
+          x.onclick = () => b.run();
+          $("#modalFoot").appendChild(x);
+        });
+        $("#modal").classList.remove("hidden");
+      }
+      function closeModal() {
+        $("#modal").classList.add("hidden");
+      }
+      const forms = {
+        tutor: `<div class="field"><label>Tutor NID (14 digits)</label><input name="nid" inputmode="numeric" pattern="[0-9]{14}" maxlength="14" required autocomplete="username"></div>`,
+        mentor: `<div class="field"><label>Mentor Name</label><input name="name" required autocomplete="username"></div><div class="field"><label>Password</label><input type="password" name="password" required autocomplete="current-password"></div>`,
+        admin: `<div class="field"><label>Admin Email</label><input type="email" name="email" required autocomplete="username"></div><div class="field"><label>Password</label><input type="password" name="password" required autocomplete="current-password"></div>`,
+      };
+      let role = "tutor";
+      async function setRole(r) {
+        role = r;
+        document
+          .querySelectorAll("[data-role]")
+          .forEach((x) => x.classList.toggle("active", x.dataset.role === r));
+        $("#loginFields").innerHTML = forms[r];
+      }
+      document
+        .querySelectorAll("[data-role]")
+        .forEach((x) => (x.onclick = () => setRole(x.dataset.role)));
+      setRole("tutor");
+      $("#loginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(e.currentTarget));
+        try {
+          const x = await API("login", { role, ...d });
+          state.token = x.token;
+          state.role = x.role;
+          sessionStorage.setItem("td_token", x.token);
+          await load();
+        } catch (err) {
+          toast(err.message, true);
+        }
+      };
+      function setUserChip() {
+        const name =
+          state.role === "tutor"
+            ? state.data.profile.name
+            : state.role === "mentor"
+              ? state.data.mentor.name
+              : state.data.admin.email;
+        const words = String(name || "User")
+            .trim()
+            .split(/\s+/),
+          initials = words
+            .map((w) => Array.from(w)[0] || "")
+            .slice(0, 2)
+            .join("")
+            .toLocaleUpperCase();
+        $("#userName").textContent = name || "User";
+        $("#userAvatar").textContent = initials || "U";
+        $("#userRole").textContent =
+          state.role === "admin"
+            ? "Admin"
+            : state.role === "mentor"
+              ? "Mentor"
+              : "Tutor";
+        $("#userRole").className = "role-pill " + state.role;
+        $("#resetAdminPassword").classList.toggle(
+          "hidden",
+          state.role !== "admin",
+        );
+      }
+      async function load() {
+        try {
+          state.data = await API("bootstrap");
+          state.role = state.data.role;
+          $("#login").classList.add("hidden");
+          $("#app").classList.remove("hidden");
+          setUserChip();
+          setupNav();
+          render();
+        } catch (e) {
+          if (state.token) {
+            sessionStorage.removeItem("td_token");
+            state.token = "";
+          }
+          $("#app").classList.add("hidden");
+          $("#login").classList.remove("hidden");
+          if (e.message !== "Session expired. Sign in again.")
+            toast(e.message, true);
+        }
+      }
+      async function refreshDashboard() {
+        if (state.pending) return;
+        const keepView = state.view,
+          values = {};
+        $("#view")
+          .querySelectorAll("input[id],select[id]")
+          .forEach((e) => (values[e.id] = e.value));
+        try {
+          state.data = await API("bootstrap");
+          state.role = state.data.role;
+          state.view = keepView;
+          setUserChip();
+          setupNav();
+          render();
+          Object.entries(values).forEach(([id, value]) => {
+            const e = document.getElementById(id);
+            if (e) e.value = value;
+          });
+          Object.keys(values).forEach((id) => {
+            const e = document.getElementById(id);
+            if (e)
+              e.dispatchEvent(
+                new Event(e.tagName === "SELECT" ? "change" : "input", {
+                  bubbles: true,
+                }),
+              );
+          });
+          toast("Dashboard refreshed.");
+        } catch (e) {
+          if (
+            e.message === "Session expired. Sign in again." ||
+            e.message === "Account unavailable."
+          ) {
+            await load();
+            return;
+          }
+          toast(e.message, true);
+        }
+      }
+      function toggleAccountMenu() {
+        const m = $("#accountMenu");
+        m.classList.toggle("hidden");
+        $("#who").setAttribute(
+          "aria-expanded",
+          String(!m.classList.contains("hidden")),
+        );
+      }
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".user-menu")) {
+          $("#accountMenu")?.classList.add("hidden");
+          $("#who")?.setAttribute("aria-expanded", "false");
+        }
+      });
+      async function openAdminPasswordModal() {
+        modal(
+          "Reset Admin password",
+          `<div class="field"><label>Current password</label><input id="apCurrent" type="password" autocomplete="current-password"></div><div class="field"><label>New password (minimum 8 characters)</label><input id="apNew" type="password" autocomplete="new-password"></div><div class="field"><label>Confirm new password</label><input id="apConfirm" type="password" autocomplete="new-password"></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Change password",
+              run: async () => {
+                const next = $("#apNew").value;
+                if (next.length < 8)
+                  return toast(
+                    "New password must be at least 8 characters.",
+                    true,
+                  );
+                if (next !== $("#apConfirm").value)
+                  return toast("Password confirmation does not match.", true);
+                try {
+                  await admin("resetPassword", {
+                    currentPassword: $("#apCurrent").value,
+                    newPassword: next,
+                    confirmPassword: $("#apConfirm").value,
+                  });
+                  closeModal();
+                  toast(
+                    "Password updated. Other Admin sessions were signed out.",
+                  );
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      $("#logout").onclick = async () => {
+        try {
+          await API("logout");
+        } catch {}
+        sessionStorage.removeItem("td_token");
+        state.token = "";
+        state.exam = null;
+        stopCamera();
+        $("#app").classList.add("hidden");
+        $("#login").classList.remove("hidden");
+      };
+      if (state.token) load();
+      const navs = {
+        tutor: [
+          ["home", "Overview"],
+          ["videos", "Training videos"],
+          ["assessment", "Assessment"],
+          ["profile", "My profile"],
+        ],
+        mentor: [
+          ["home", "My group"],
+          ["announcements", "Announcements"],
+        ],
+        admin: [
+          ["home", "Overview"],
+          ["tutors", "Tutors"],
+          ["mentors", "Mentors"],
+          ["tracks", "Tracks & links"],
+          ["videos", "Videos"],
+          ["questions", "Question bank"],
+          ["settings", "Features & assessment"],
+          ["announcements", "Announcements"],
+        ],
+      };
+      function setupNav() {
+        const allowed = navs[state.role];
+        $("#nav").innerHTML = allowed
+          .map(
+            (x) =>
+              `<button data-view="${x[0]}" class="${state.view === x[0] ? "active" : ""}">${x[1]}</button>`,
+          )
+          .join("");
+        $("#nav")
+          .querySelectorAll("button")
+          .forEach(
+            (b) =>
+              (b.onclick = () => {
+                state.view = b.dataset.view;
+                render();
+              }),
+          );
+        if (!allowed.some((x) => x[0] === state.view)) state.view = "home";
+        $("#nav")
+          .querySelectorAll("button")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.view === state.view),
+          );
+      }
+      function stats(obj) {
+        return `<div class="grid stats">${Object.entries(obj)
+          .map(
+            ([k, v]) =>
+              `<div class="card stat"><strong>${esc(v)}</strong><span>${esc(k)}</span></div>`,
+          )
+          .join("")}</div>`;
+      }
+      function heading(title, sub = "", right = "") {
+        return `<div class="heading"><div><h1>${esc(title)}</h1><div class="muted">${esc(sub)}</div></div><div class="actions">${right}</div></div>`;
+      }
+      function badge(s) {
+        return `<span class="badge ${esc(s).replaceAll(" ", "-")}">${esc(s || "—")}</span>`;
+      }
+      function progress(p) {
+        return `<div style="display:flex;align-items:center;gap:8px;min-width:125px"><div class="progress" style="flex:1"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div><small>${p}%</small></div>`;
+      }
+      function render() {
+        setupNav();
+        const v = state.view;
+        if (state.role === "tutor") {
+          if (v === "home") return tutorHome();
+          if (v === "videos") return tutorVideos();
+          if (v === "assessment") return tutorAssessment();
+          if (v === "profile") return tutorProfile();
+        }
+        if (state.role === "mentor") {
+          if (v === "home") return mentorHome();
+          if (v === "announcements") return announceUI();
+        }
+        if (state.role === "admin") return adminPage(v);
+        $("#view").innerHTML = '<div class="empty">Nothing to show.</div>';
+      }
+      function tutorHome() {
+        const d = state.data,
+          p = d.progress,
+          done = JSON.parse(p.videoIds || "[]").length,
+          total = d.videos.length,
+          pct = Math.round(
+            ((done + (d.assessmentComplete ? 1 : 0)) / (total + 1 || 1)) * 100,
+          );
+        $("#view").innerHTML =
+          heading(
+            "Welcome, " + (d.profile.name || "Tutor"),
+            "Your training progress and next steps.",
+          ) +
+          stats({
+            "Videos completed": `${done} / ${total}`,
+            Assessment: d.assessmentComplete
+              ? "Finished — grade shared by Mentor after review"
+              : "Not completed",
+            "Overall progress": pct + "%",
+          }) +
+          `<div class="grid columns"><section class="card"><h2>Training progress</h2>${progress(pct)}<p class="muted" style="margin:12px 0 0">${done < total ? "Continue with your next assigned video." : d.assessmentComplete ? "You have finished your assessment. Your Mentor will share your grade after review." : "All videos complete. Assessment is " + (assessmentOpen(d) ? "ready to start." : "currently closed.")}</p><div class="actions" style="margin-top:16px"><button onclick="go('videos')">Training videos</button><button class="secondary" onclick="go('assessment')" ${!assessmentOpen(d) || done < total || d.assessmentComplete ? "disabled" : ""}>Assessment</button></div></section><section class="card"><h2>Quick actions</h2><div class="actions"><a class="buttonlink" href="${esc(d.links.dashboard || "#")}" target="_blank" rel="noopener"><button class="soft">iSchool Dashboard</button></a><a href="${esc(d.links.handbook || "#")}" target="_blank" rel="noopener"><button class="ghost">Instructor Handbook</button></a>${d.track?.materialLink ? `<a href="${esc(d.track.materialLink)}" target="_blank" rel="noopener"><button class="secondary">Open Material</button></a>` : ""}</div></section></div><section class="card" style="margin-top:16px"><h2>Announcements</h2>${listAnnouncements(d.announcements)}</section>`;
+      }
+      function assessmentOpen(d) {
+        return (
+          d.features?.assessment_open === true ||
+          d.features?.assessment_open === "true" ||
+          d.features?.["assessment_track_" + d.profile.track] === true ||
+          d.features?.["assessment_track_" + d.profile.track] === "true"
+        );
+      }
+      function go(v) {
+        state.view = v;
+        render();
+      }
+      function tutorVideos() {
+        const d = state.data;
+        $("#view").innerHTML =
+          heading(
+            "Training videos",
+            "Watch each video and enter its code to unlock the next one.",
+            d.track?.materialLink
+              ? `<a target="_blank" rel="noopener" href="${esc(d.track.materialLink)}"><button class="secondary">Open Material</button></a>`
+              : "",
+          ) +
+          `<section class="card">${d.videos.length ? d.videos.map((v, i) => `<div class="video"><div><b>${i + 1}. ${esc(v.title)}</b><div class="muted">${v.done ? "Completed" : "Watch the video, then enter its code."}</div></div><div class="actions"><a href="${esc(v.link)}" target="_blank" rel="noopener"><button class="soft">Open video</button></a>${v.done ? badge("Completed") : `<button onclick="videoCode('${esc(v.id)}')">Enter code</button>`}</div></div>`).join("") : '<div class="empty">No videos assigned yet.</div>'}</section>`;
+      }
+      async function videoCode(id) {
+        modal(
+          "Verify video completion",
+          `<p>Enter the code shown at the end of this video.</p><div class="field"><label>Secret code</label><input id="videoCode" autocomplete="off"></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Verify",
+              run: async () => {
+                try {
+                  await API("tutor.videoCode", {
+                    videoId: id,
+                    code: $("#videoCode").value,
+                  });
+                  closeModal();
+                  toast("Video completed.");
+                  await load();
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      function tutorProfile() {
+        const t = state.data.profile;
+        $("#view").innerHTML =
+          heading("My profile", "Your assigned training details.") +
+          `<section class="card"><div class="profilegrid">${Object.entries({
+            "Mentor Name": t.mentorName,
+            "Track Name": t.track,
+            "Level Number": t.level,
+            "iSchool Dashboard Account": t.dashboardAccount,
+            "Tutor ID": t.id,
+            "Tutor Name": t.name,
+            "Tutor Personal Email": t.email,
+            "Tutor NID": t.nid,
+            "Tutor Type": t.type,
+          })
+            .map(
+              ([k, v]) =>
+                `<div class="kv"><small>${esc(k)}</small><b>${esc(v || "—")}</b></div>`,
+            )
+            .join(
+              "",
+            )}</div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><button class="danger" onclick="withdraw()">Withdraw from initiative</button></section>`;
+      }
+      async function withdraw() {
+        modal(
+          "Withdraw from the initiative",
+          `<p>This will end your session and block further sign in until an Admin reactivates your account.</p><div class="field"><label>Optional reason</label><textarea id="withdrawReason" maxlength="1000"></textarea></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Confirm withdrawal",
+              cls: "danger",
+              run: async () => {
+                try {
+                  await API("tutor.withdraw", {
+                    reason: $("#withdrawReason").value,
+                  });
+                  closeModal();
+                  sessionStorage.removeItem("td_token");
+                  state.token = "";
+                  toast("Your withdrawal was recorded.");
+                  $("#logout").click();
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      function tutorAssessment() {
+        const d = state.data,
+          p = d.progress,
+          ready =
+            assessmentOpen(d) &&
+            d.videos.every((v) => v.done) &&
+            !d.assessmentComplete;
+        $("#view").innerHTML =
+          heading(
+            "Assessment",
+            "Complete the assessment after finishing every assigned video.",
+          ) +
+          `<section class="card">${d.assessmentComplete ? `<h2>Assessment finished</h2><p>Your assessment is being reviewed. Your Mentor will announce your grade to you.</p>` : `<h2>${ready ? "Ready to begin" : "Not ready yet"}</h2><p class="muted">${!d.videos.every((v) => v.done) ? "Finish all training videos first." : !assessmentOpen(d) ? "The assessment is not open yet." : "The assessment is available."}</p><button ${ready ? "" : "disabled"} onclick="examRules()">Start assessment</button>`}</section>`;
+      }
+      function examRules() {
+        modal(
+          "Assessment rules",
+          `<p>The exam has one question per screen and runs for a maximum of 10 minutes. You have 2 minutes per question. You cannot return to a previous question.</p><ul><li>Keep your camera on and remain in full screen.</li><li>Do not switch tabs, windows or screens. One warning is given; a second violation ends the exam.</li><li>Refreshing or closing the page is treated as a violation.</li><li>Your camera is shown live only; no images or video are recorded or stored.</li></ul><label><input id="consent" type="checkbox"> I understand and agree to the assessment rules.</label><div class="field"><label>Camera preview</label><video id="preview" class="camera" autoplay muted playsinline></video><div id="cameraMsg" class="muted">Camera permission is required to start.</div></div>`,
+          [
+            {
+              label: "Cancel",
+              cls: "ghost",
+              run: () => {
+                stopCamera();
+                closeModal();
+              },
+            },
+            { label: "Enable camera", cls: "soft", run: enablePreview },
+            { label: "Start exam", run: beginExam },
+          ],
+        );
+      }
+      async function enablePreview() {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
+          $("#preview").srcObject = stream;
+          state.stream = stream;
+          $("#cameraMsg").textContent = "Camera is on.";
+        } catch (e) {
+          $("#cameraMsg").textContent = "Camera access was not granted.";
+          toast("Enable camera access before starting.", true);
+        }
+      }
+      async function beginExam() {
+        if (!$("#consent")?.checked) {
+          toast("Confirm that you understand the rules.", true);
+          return;
+        }
+        if (
+          !state.stream ||
+          !state.stream.getVideoTracks().some((t) => t.readyState === "live")
+        ) {
+          toast("Camera must be on before the exam starts.", true);
+          return;
+        }
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          await ac.resume();
+          state.audio = ac;
+          await document.documentElement.requestFullscreen();
+          const exam = await API("exam.start", { cameraReady: true });
+          closeModal();
+          state.exam = exam;
+          showExam();
+          installExamGuards();
+        } catch (e) {
+          toast(e.message, true);
+          stopCamera();
+        }
+      }
+      function showExam() {
+        const e = state.exam;
+        if (!e) return;
+        $("#view").innerHTML =
+          `<div class="exam">${heading("Assessment in progress", "Question " + (e.index + 1) + " of " + e.questions.length)}<div class="examtop"><div>Question timer <span class="timer" id="qtimer">02:00</span><div class="progress" style="width:200px"><i id="qbar" style="width:100%"></i></div></div><div>Total timer <span class="timer" id="ttimer">10:00</span><div class="progress" style="width:200px"><i id="tbar" style="width:100%"></i></div></div><video id="examCamera" class="camera" autoplay muted playsinline></video></div><div id="examWarn" class="warning hidden"></div><section class="card" style="margin-top:16px"><div class="muted"></div><h2>${esc(e.questions[e.index]?.prompt || "")}</h2>${(e.questions[e.index]?.choices || []).map((c) => `<label class="choice"><input type="radio" name="answer" value="${esc(c)}" ${e.answers?.[String(e.index)] === c ? "checked" : ""}> ${esc(c)}</label>`).join("")}<div class="actions" style="justify-content:flex-end;margin-top:18px"><button onclick="nextExam()">${e.index === e.questions.length - 1 ? "Submit" : "Next"}</button></div></section></div>`;
+        if (state.stream) $("#examCamera").srcObject = state.stream;
+        startTimers();
+      }
+      async function startTimers() {
+        clearInterval(state.timer);
+        state.timer = setInterval(async () => {
+          if (!state.exam) return;
+          const now = Date.now(),
+            total = Math.max(0, Math.ceil((state.exam.endsAt - now) / 1000)),
+            qElapsed = Math.floor((now - state.exam.questionStartedAt) / 1000),
+            q = Math.max(0, 120 - qElapsed);
+          $("#ttimer").textContent = fmt(total);
+          $("#qtimer").textContent = fmt(q);
+          $("#tbar").style.width = (total / 600) * 100 + "%";
+          $("#qbar").style.width = (q / 120) * 100 + "%";
+          if (total <= 60 && !state.totalWarn) {
+            state.totalWarn = true;
+            warn("One minute remains in the assessment.", true);
+          } else if (q <= 20 && !state.qWarn) {
+            state.qWarn = true;
+            warn("20 seconds remain for this question.", false);
+            state.warningTimer = setInterval(() => beep(440, 0.25), 700);
+          }
+          if (q === 0) await advance(true);
+          if (total === 0) await finishExam("timeout");
+        }, 250);
+      }
+      function fmt(n) {
+        return `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+      }
+      function warn(s, priority) {
+        const w = $("#examWarn");
+        w.textContent = s;
+        w.classList.remove("hidden");
+        if (priority) {
+          clearInterval(state.warningTimer);
+          beep(880, 0.8);
+        }
+      }
+      function beep(freq, dur) {
+        if (!state.audio) return;
+        const o = state.audio.createOscillator(),
+          g = state.audio.createGain();
+        o.frequency.value = freq;
+        o.connect(g);
+        g.connect(state.audio.destination);
+        g.gain.setValueAtTime(0.12, state.audio.currentTime);
+        g.gain.exponentialRampToValueAtTime(
+          0.001,
+          state.audio.currentTime + dur,
+        );
+        o.start();
+        o.stop(state.audio.currentTime + dur);
+      }
+      function stopQuestionWarning() {
+        clearInterval(state.warningTimer);
+        state.warningTimer = null;
+        state.qWarn = false;
+      }
+      async function persistAnswer() {
+        const x = $("input[name=answer]:checked");
+        await API("exam.answer", {
+          attemptId: state.exam.attemptId,
+          choice: x?.value || "",
+        });
+      }
+      async function advance(timeout = false) {
+        if (!state.exam) return;
+        try {
+          await persistAnswer();
+          const e = await API("exam.next", {
+            attemptId: state.exam.attemptId,
+            timeout,
+          });
+          stopQuestionWarning();
+          if (e.finished) return finishDisplay(e);
+          state.exam = e;
+          showExam();
+        } catch (err) {
+          if (
+            err.message.includes("No active") ||
+            err.message.includes("Request failed")
+          )
+            await finishExam("timeout");
+          else toast(err.message, true);
+        }
+      }
+      async function nextExam() {
+        await advance(false);
+      }
+      async function finishExam(reason) {
+        if (!state.exam) return;
+        try {
+          await persistAnswer();
+        } catch {}
+        try {
+          const r = await API("exam.finish", {
+            attemptId: state.exam.attemptId,
+            reason,
+          });
+          finishDisplay(r);
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+      async function finishDisplay(r) {
+        clearInterval(state.timer);
+        stopQuestionWarning();
+        state.exam = null;
+        removeExamGuards();
+        stopCamera();
+        if (document.fullscreenElement)
+          document.exitFullscreen().catch(() => {});
+        modal(
+          "Assessment submitted",
+          `<h2>Assessment finished</h2><p class="muted">Your assessment is being reviewed. Your Mentor will announce your grade to you.</p>`,
+          [
+            {
+              label: "Continue",
+              run: async () => {
+                closeModal();
+                await load();
+                go("home");
+              },
+            },
+          ],
+        );
+      }
+      function installExamGuards() {
+        state.guardAt = 0;
+        const violation = (reason) => {
+          const now = Date.now();
+          if (now - state.guardAt < 900) return;
+          state.guardAt = now;
+          API("exam.violation", { attemptId: state.exam?.attemptId, reason })
+            .then((x) => {
+              if (x.violations >= 2)
+                finishExam("Not completed: rules violation");
+              else {
+                warn(
+                  "Switching between screens is not allowed. Doing it again will end the exam immediately.",
+                  true,
+                );
+                toast("First warning: remain in the exam.", true);
+              }
+            })
+            .catch(() => {});
+        };
+        state.handlers = {
+          vis: () => {
+            if (document.hidden) violation("tab hidden");
+          },
+          blur: () => violation("window blur"),
+          full: () => {
+            if (!document.fullscreenElement) violation("fullscreen exited");
+          },
+          track: () => {
+            if (
+              state.stream &&
+              !state.stream
+                .getVideoTracks()
+                .some((t) => t.readyState === "live")
+            )
+              violation("camera stopped");
+          },
+          before: () => {
+            if (state.exam) {
+              navigator.sendBeacon?.(
+                CONFIG.API_URL,
+                new Blob(
+                  [
+                    JSON.stringify({
+                      action: "exam.violation",
+                      token: state.token,
+                      attemptId: state.exam.attemptId,
+                      reason: "page closed",
+                    }),
+                  ],
+                  { type: "text/plain" },
+                ),
+              );
+            }
+          },
+        };
+        document.addEventListener("visibilitychange", state.handlers.vis);
+        window.addEventListener("blur", state.handlers.blur);
+        document.addEventListener("fullscreenchange", state.handlers.full);
+        state.stream
+          ?.getVideoTracks()
+          .forEach((t) => t.addEventListener("ended", state.handlers.track));
+        window.addEventListener("beforeunload", state.handlers.before);
+      }
+      function removeExamGuards() {
+        if (!state.handlers) return;
+        document.removeEventListener("visibilitychange", state.handlers.vis);
+        window.removeEventListener("blur", state.handlers.blur);
+        document.removeEventListener("fullscreenchange", state.handlers.full);
+        window.removeEventListener("beforeunload", state.handlers.before);
+        state.handlers = null;
+      }
+      function stopCamera() {
+        if (state.stream) state.stream.getTracks().forEach((t) => t.stop());
+        state.stream = null;
+        clearInterval(state.timer);
+        stopQuestionWarning();
+      }
+      function listAnnouncements(items) {
+        if (!items?.length)
+          return '<div class="empty">No announcements yet.</div>';
+        const now = Date.now();
+        return items
+          .map((x) => {
+            const stamp = new Date(x.createdAt).getTime(),
+              fresh = Number.isFinite(stamp) && now - stamp < 86400000,
+              body = String(x.body || ""),
+              long = body.length > 320;
+            return `<article class="announcement ${x.important ? "important" : ""}"><div class="announcement-head"><span aria-hidden="true">📣</span><h3 class="announcement-title">${esc(x.title)}</h3>${x.important ? '<span class="important-badge">Important</span>' : ""}${fresh ? '<span class="new-badge">NEW</span>' : ""}<span class="badge target">${esc(x.target)}</span></div><div class="announcement-meta">${esc(x.authorName || x.authorRole || "Admin")} · ${esc(Number.isFinite(stamp) ? new Date(stamp).toLocaleString() : "")}</div>${long ? `<details><summary>Read more</summary><p class="announcement-body">${esc(body)}</p></details>` : `<p class="announcement-body">${esc(body)}</p>`}</article>`;
+          })
+          .join("");
+      }
+      function mentorHome() {
+        const ts = state.data.tutors;
+        $("#view").innerHTML =
+          heading("My tutor group", "Progress for tutors assigned to you.") +
+          stats({
+            Tutors: ts.length,
+            Passed: ts.filter((t) => t.status === "Passed").length,
+            "In progress": ts.filter((t) => t.status === "In Progress").length,
+            "Not started": ts.filter((t) => t.status === "Not Started Yet")
+              .length,
+          }) +
+          `<div class="toolbar"><input id="search" placeholder="Search name or Tutor ID"><select id="statusFilter"><option value="">All statuses</option>${["Passed", "In Progress", "Withdrawn", "Not Started Yet", "Failed"].map((x) => `<option>${x}</option>`).join("")}</select></div><div id="mentorTable"></div>`;
+        const draw = () => {
+          const q = $("#search").value.toLowerCase(),
+            f = $("#statusFilter").value,
+            rows = ts.filter(
+              (t) =>
+                (!f || t.status === f) &&
+                `${t.name} ${t.id}`.toLowerCase().includes(q),
+            );
+          $("#mentorTable").innerHTML = table(
+            ["Tutor", "Track", "Type", "Status", "Progress", ""],
+            rows.map((t) => [
+              esc(t.name),
+              esc(t.track),
+              esc(t.type),
+              badge(t.status),
+              progress(progressPct(t.progress)),
+              `<button class="soft" onclick="mentorDetail('${esc(t.id)}')">View details</button>`,
+            ]),
+          );
+        };
+        $("#search").oninput = draw;
+        $("#statusFilter").onchange = draw;
+        draw();
+      }
+      function progressPct(p) {
+        const total = Number(p.videoCount || 0),
+          done = Math.min(total, JSON.parse(p.videoIds || "[]").length);
+        return Math.round(
+          ((done + (p.assessmentState === "finished" ? 1 : 0)) / (total + 1)) *
+            100,
+        );
+      }
+      function mentorDetail(id) {
+        const t = state.data.tutors.find((x) => x.id === id);
+        if (!t) return;
+        modal(
+          "Tutor details",
+          `<div class="profilegrid">${Object.entries(t)
+            .filter(([k]) => !["progress", "nid"].includes(k))
+            .map(
+              ([k, v]) =>
+                `<div class="kv"><small>${esc(k)}</small><b>${esc(v)}</b></div>`,
+            )
+            .join(
+              "",
+            )}</div><p style="margin-top:12px">Progress ${progress(progressPct(t.progress))}</p><p>Completed videos: ${esc(JSON.parse(t.progress.videoIds || "[]").length)} / ${esc(t.progress.videoCount || 0)}</p><p>Assessment score: ${esc(t.progress.score ?? "Not scored")}%</p><p>Violations: ${esc(t.progress.violations || 0)}</p>`,
+          [{ label: "Close", cls: "ghost", run: closeModal }],
+        );
+      }
+      function announceUI() {
+        const d = state.data;
+        $("#view").innerHTML =
+          heading("Announcements", "Updates from your Mentor and Admin.") +
+          `<section class="card">${listAnnouncements(d.announcements)}</section>`;
+      }
+      function table(headers, rows) {
+        return rows.length
+          ? `<div class="tablebox"><table><thead><tr>${headers.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+          : '<div class="empty card">No records found.</div>';
+      }
+      function adminPage(v) {
+        if (v === "home") return adminHome();
+        if (v === "tutors") return adminTutors();
+        if (v === "mentors") return adminMentors();
+        if (v === "tracks") return adminTracks();
+        if (v === "videos") return adminVideos();
+        if (v === "questions") return adminQuestions();
+        if (v === "settings") return adminSettings();
+        if (v === "announcements") return adminAnnouncements();
+      }
+      function adminHome() {
+        const a = state.data.analytics;
+        $("#view").innerHTML =
+          heading(
+            "Admin overview",
+            "Training activity across all tutors.",
+            `<button class="soft" onclick="exportCsv()">Export CSV</button>`,
+          ) +
+          stats({
+            "Total tutors": a.total,
+            Passed: a.status.Passed || 0,
+            "In progress": a.status["In Progress"] || 0,
+            "Not started": a.status["Not Started Yet"] || 0,
+            Failed: a.status.Failed || 0,
+            Withdrawn: a.status.Withdrawn || 0,
+            "Average score": a.averageScore + "%",
+            "Pass rate": a.passRate + "%",
+          }) +
+          `<section class="card"><h2>Overall progress ${a.progress}%</h2>${progress(a.progress)}<div class="grid columns" style="margin-top:18px"><div><h3>By track</h3>${Object.entries(
+            a.tracks,
+          )
+            .map(([k, n]) => `<p>${esc(k)} <b style="float:right">${n}</b></p>`)
+            .join("")}</div><div><h3>By Mentor</h3>${Object.entries(a.mentors)
+            .map(
+              ([k, n]) =>
+                `<p>${esc(a.mentorNames?.[k] || k)} <b style="float:right">${n}</b></p>`,
+            )
+            .join(
+              "",
+            )}</div></div><p class="muted">Rule violations: ${a.violations}</p></section>`;
+      }
+      function adminTutorDetail(id) {
+        const t = state.data.tutors.find((x) => x.id === id);
+        if (!t) return;
+        const a = (state.data.assessmentDetails || []).find(
+            (x) => x.tutorId === id,
+          ),
+          p = t.progress || {},
+          videos = JSON.parse(p.videoIds || "[]");
+        modal(
+          "Tutor details",
+          `<div class="profilegrid">${Object.entries({
+            "Tutor ID": t.id,
+            Name: t.name,
+            "Personal email": t.email,
+            NID: t.nid,
+            Mentor:
+              state.data.mentors.find((m) => m.id === t.mentorId)?.name || "—",
+            Track: t.track,
+            Level: t.level,
+            "Tutor type": t.type,
+            Status: t.status,
+          })
+            .map(
+              ([k, v]) =>
+                `<div class="kv"><small>${esc(k)}</small><b>${esc(v || "—")}</b></div>`,
+            )
+            .join(
+              "",
+            )}</div><hr><h3>Training and assessment</h3><p>Completed video IDs: ${videos.length}</p><p>Assessment result: ${esc(a?.result || "Not completed")}</p><p>Assessment score: ${a ? esc(a.percent) + "%" : "Not scored"}</p><p>Rule violations: ${esc(a?.violations ?? p.violations ?? 0)}</p>${a?.violationFlag ? `<p class="warning">${esc(a.violationFlag)}</p>` : ""}`,
+          [{ label: "Close", cls: "ghost", run: closeModal }],
+        );
+      }
+      function adminTutors() {
+        const d = state.data;
+        $("#view").innerHTML =
+          heading(
+            "Tutors",
+            "Add and manage tutor accounts.",
+            `<button onclick="tutorEditor()">Add tutor</button><button class="soft" onclick="bulkImport('tutors')">Bulk import</button><button class="secondary" onclick="resetSelected()">Reset progress</button>`,
+          ) +
+          `<div class="toolbar"><input id="adminSearch" placeholder="Search tutor name or ID"><select id="adminStatus"><option value="">All statuses</option>${["Not Started Yet", "In Progress", "Passed", "Failed", "Withdrawn"].map((x) => `<option>${x}</option>`).join("")}</select><select id="trackFilter"><option value="">All tracks</option>${d.tracks.map((t) => `<option>${esc(t.name)}</option>`).join("")}</select></div><div id="tutorTable"></div>`;
+        const draw = () => {
+          const q = $("#adminSearch").value.toLowerCase(),
+            f = $("#adminStatus").value,
+            tr = $("#trackFilter").value,
+            rows = d.tutors.filter(
+              (t) =>
+                (!f || t.status === f) &&
+                (!tr || t.track === tr) &&
+                `${t.name} ${t.id}`.toLowerCase().includes(q),
+            );
+          $("#tutorTable").innerHTML =
+            `<div class="tablebox"><table><thead><tr><th><input type="checkbox" onchange="document.querySelectorAll('.pick').forEach(x=>x.checked=this.checked)"></th><th>Name</th><th>Tutor ID</th><th>NID</th><th>Mentor</th><th>Track</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map((t) => `<tr><td><input class="pick" type="checkbox" value="${esc(t.id)}"></td><td>${esc(t.name)}</td><td>${esc(t.id)}</td><td>${esc(t.nid)}</td><td>${esc(d.mentors.find((m) => m.id === t.mentorId)?.name || "—")}</td><td>${esc(t.track)}</td><td>${esc(t.type)}</td><td>${badge(t.status)}</td><td><div class="actions"><button class="soft" onclick="adminTutorDetail('${esc(t.id)}')">Details</button><button class="soft" onclick="tutorEditor('${esc(t.id)}')">Edit</button>${t.status === "Withdrawn" ? `<button onclick="reactivate('${esc(t.id)}')">Reactivate</button>` : ""}</div></td></tr>`).join("")}</tbody></table></div>`;
+        };
+        $("#adminSearch").oninput = draw;
+        $("#adminStatus").onchange = draw;
+        $("#trackFilter").onchange = draw;
+        draw();
+      }
+      async function tutorEditor(id = "") {
+        const d = state.data,
+          t = d.tutors.find((x) => x.id === id) || {};
+        modal(
+          id ? "Edit Tutor" : "Add Tutor",
+          `<div class="profilegrid"><div class="field"><label>Tutor ID (optional; leave blank to generate)</label><input id="f_id" value="${esc(t.id || "")}" ${id ? "disabled" : ""}></div><div class="field"><label>Tutor name</label><input id="f_name" value="${esc(t.name || "")}"></div><div class="field"><label>Personal email</label><input id="f_email" type="email" value="${esc(t.email || "")}"></div><div class="field"><label>NID (14 digits)</label><input id="f_nid" maxlength="14" value="${esc(t.nid || "")}"></div><div class="field"><label>Mentor</label><select id="f_mentor"><option value="">Unassigned</option>${d.mentors.map((m) => `<option value="${esc(m.id)}" ${m.id === t.mentorId ? "selected" : ""}>${esc(m.name)}</option>`).join("")}</select></div><div class="field"><label>Track</label><select id="f_track">${d.tracks.map((x) => `<option ${x.name === t.track ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div><div class="field"><label>iSchool Dashboard account</label><input id="f_dash" value="${esc(t.dashboardAccount || "")}"></div><div class="field"><label>Tutor type</label><select id="f_type"><option ${t.type !== "Cover" ? "selected" : ""}>Main</option><option ${t.type === "Cover" ? "selected" : ""}>Cover</option></select></div></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Save tutor",
+              run: async () => {
+                try {
+                  await admin("saveTutor", {
+                    row: {
+                      id: id || $("#f_id").value,
+                      createNew: !id,
+                      nid: $("#f_nid").value,
+                      name: $("#f_name").value,
+                      email: $("#f_email").value,
+                      mentorId: $("#f_mentor").value,
+                      track: $("#f_track").value,
+                      dashboardAccount: $("#f_dash").value,
+                      type: $("#f_type").value,
+                    },
+                  });
+                  closeModal();
+                  await load();
+                  go("tutors");
+                  toast("Tutor saved.");
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      function adminMentors() {
+        const d = state.data;
+        $("#view").innerHTML =
+          heading(
+            "Mentors",
+            "Create and manage Mentor accounts.",
+            `<button onclick="mentorEditor()">Add Mentor</button><button class="soft" onclick="bulkImport('mentors')">Bulk import</button>`,
+          ) +
+          table(
+            ["Mentor ID", "Mentor name", "Status", "Actions"],
+            d.mentors.map((m) => [
+              esc(m.id),
+              esc(m.name),
+              m.active ? "Active" : "Inactive",
+              `<button class="soft" onclick="mentorEditor('${esc(m.id)}')">Edit</button> <button class="ghost" onclick="resetMentor('${esc(m.id)}')">Reset password</button>`,
+            ]),
+          );
+      }
+      async function mentorEditor(id = "") {
+        const m = state.data.mentors.find((x) => x.id === id) || {};
+        modal(
+          id ? "Edit Mentor" : "Add Mentor",
+          `<div class="field"><label>Mentor ID (optional; leave blank to generate)</label><input id="mId" value="${esc(m.id || "")}" ${id ? "disabled" : ""}></div><div class="field"><label>Mentor name</label><input id="mName" value="${esc(m.name || "")}"></div><div class="field"><label>${id ? "New password (optional)" : "Initial password (optional)"}</label><input id="mPass" type="password"></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Save",
+              run: async () => {
+                try {
+                  await admin("saveMentor", {
+                    row: {
+                      id: id || $("#mId").value,
+                      createNew: !id,
+                      name: $("#mName").value,
+                      password: $("#mPass").value || undefined,
+                    },
+                  });
+                  closeModal();
+                  await load();
+                  go("mentors");
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      async function resetMentor(id) {
+        modal(
+          "Reset Mentor password",
+          `<div class="field"><label>New password (at least 10 characters)</label><input type="password" id="newPass"></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Reset password",
+              run: async () => {
+                try {
+                  await admin("resetMentorPassword", {
+                    id,
+                    password: $("#newPass").value,
+                  });
+                  closeModal();
+                  toast("Password reset.");
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      function adminTracks() {
+        const d = state.data;
+        $("#view").innerHTML =
+          heading(
+            "Tracks & links",
+            "Update level, materials, passing score, question count and shared links.",
+          ) +
+          table(
+            ["Track", "Level", "Passing %", "Questions", "Material"],
+            d.tracks.map((t) => [
+              esc(t.name),
+              esc(t.level),
+              esc(t.passingPercent),
+              esc(t.questionCount),
+              `<button class="soft" onclick='trackEditor(${JSON.stringify(t).replaceAll("'", "&#39;")})'>Edit</button>`,
+            ]),
+          ) +
+          `<section class="card" style="margin-top:16px"><h2>Shared links</h2><div class="actions"><button onclick="linkEditor('dashboard')">iSchool Dashboard link</button><button class="secondary" onclick="linkEditor('handbook')">Instructor Handbook link</button></div></section>`;
+      }
+      async function trackEditor(t) {
+        modal(
+          "Edit track",
+          `<p><b>${esc(t.name)}</b></p><div class="profilegrid"><div class="field"><label>Level number</label><input id="trLevel" type="number" value="${esc(t.level)}"></div><div class="field"><label>Passing percentage</label><input id="trPass" type="number" min="0" max="100" value="${esc(t.passingPercent)}"></div><div class="field"><label>Question count</label><input id="trCount" type="number" min="1" value="${esc(t.questionCount)}"></div><div class="field"><label>Material HTTPS link</label><input id="trLink" value="${esc(t.materialLink)}"></div></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Save",
+              run: async () => {
+                try {
+                  await admin("saveTrack", {
+                    row: {
+                      ...t,
+                      level: $("#trLevel").value,
+                      passingPercent: $("#trPass").value,
+                      questionCount: $("#trCount").value,
+                      materialLink: $("#trLink").value,
+                    },
+                  });
+                  closeModal();
+                  await load();
+                  go("tracks");
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      async function linkEditor(key) {
+        modal(
+          "Set " + key + " link",
+          `<div class="field"><label>HTTPS URL</label><input id="linkUrl" value="${esc(state.data.links[key] || "")}"></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Save link",
+              run: async () => {
+                try {
+                  await admin("saveLink", {
+                    row: { key, label: key, url: $("#linkUrl").value },
+                  });
+                  closeModal();
+                  await load();
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      function adminVideos() {
+        const d = state.data;
+        $("#view").innerHTML =
+          heading(
+            "Training videos",
+            "Order videos and assign them to tracks.",
+            `<button onclick="videoEditor()">Add video</button>`,
+          ) +
+          table(
+            ["Order", "Title", "Link", "Tracks", "Actions"],
+            d.videos.map((v) => [
+              esc(v.order),
+              esc(v.title),
+              `<a href="${esc(v.link)}" target="_blank">Open</a>`,
+              esc(v.tracks),
+              `<button class="soft" onclick='videoEditor(${JSON.stringify(v).replaceAll("'", "&#39;")})'>Edit</button> <button class="danger" onclick="deleteRecord('deleteVideo','${esc(v.id)}')">Delete</button>`,
+            ]),
+          );
+      }
+      async function videoEditor(v = {}) {
+        modal(
+          v.id ? "Edit video" : "Add video",
+          `<div class="field"><label>Title</label><input id="vTitle" value="${esc(v.title || "")}"></div><div class="field"><label>YouTube unlisted / Google Drive HTTPS link</label><input id="vLink" value="${esc(v.link || "")}"></div><div class="field"><label>Secret completion code ${v.id ? "(leave blank to keep current)" : ""}</label><input id="vCode" type="password"></div><div class="field"><label>Target tracks (comma separated exact names, or * for all)</label><textarea id="vTracks">${esc((v.tracks || "*").replaceAll("|", ", "))}</textarea></div><div class="field"><label>Order</label><input id="vOrder" type="number" value="${esc(v.order || 1)}"></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Save video",
+              run: async () => {
+                try {
+                  const ts =
+                    $("#vTracks").value.trim() === "*"
+                      ? "*"
+                      : $("#vTracks")
+                          .value.split(",")
+                          .map((s) => s.trim())
+                          .join("|");
+                  await admin("saveVideo", {
+                    row: {
+                      id: v.id,
+                      title: $("#vTitle").value,
+                      link: $("#vLink").value,
+                      code: $("#vCode").value,
+                      tracks: ts,
+                      order: $("#vOrder").value,
+                    },
+                  });
+                  closeModal();
+                  await load();
+                  go("videos");
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      function adminQuestions() {
+        const d = state.data;
+        $("#view").innerHTML =
+          heading(
+            "Question bank",
+            "Correct answers are shown to Admins only.",
+            `<button onclick="questionEditor()">Add question</button><button class="soft" onclick="bulkImport('questions')">Bulk import</button>`,
+          ) +
+          table(
+            ["Track", "Prompt", "Actions"],
+            d.questions.map((q) => [
+              esc(q.track),
+              esc(q.prompt),
+              `<button class="soft" onclick='questionEditor(${JSON.stringify(q).replaceAll("'", "&#39;")})'>Edit</button> <button class="danger" onclick="deleteRecord('deleteQuestion','${esc(q.id)}')">Delete</button>`,
+            ]),
+          );
+      }
+      async function questionEditor(q = {}) {
+        let choices = [];
+        try {
+          choices = JSON.parse(q.choices || "[]");
+        } catch {}
+        modal(
+          q.id ? "Edit question" : "Add question",
+          `<div class="field"><label>Track</label><select id="qTrack">${state.data.tracks.map((t) => `<option ${q.track === t.name ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></div><div class="field"><label>Question</label><textarea id="qPrompt">${esc(q.prompt || "")}</textarea></div><div class="field"><label>Answer choices (one per line)</label><textarea id="qChoices">${esc(choices.join("\n"))}</textarea></div><div class="field"><label>Correct answer (must match one choice)</label><input id="qAnswer" type="text" autocomplete="off" required value="${esc(q.answer || "")}"></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Save",
+              run: async () => {
+                try {
+                  const options = $("#qChoices")
+                      .value.split("\n")
+                      .map((x) => x.trim())
+                      .filter(Boolean),
+                    answer = $("#qAnswer").value.trim();
+                  if (!answer)
+                    return toast("Correct answer is required.", true);
+                  if (!options.includes(answer))
+                    return toast(
+                      "Correct answer must exactly match an option.",
+                      true,
+                    );
+                  await admin("saveQuestion", {
+                    row: {
+                      id: q.id,
+                      track: $("#qTrack").value,
+                      prompt: $("#qPrompt").value,
+                      choices: options,
+                      answer,
+                    },
+                  });
+                  closeModal();
+                  await load();
+                  go("questions");
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      function adminSettings() {
+        const s = state.data.settings;
+        $("#view").innerHTML =
+          heading(
+            "Features & assessment",
+            "Control dashboard features and assessment availability.",
+          ) +
+          `<section class="card"><h2>Feature toggles</h2><div class="grid columns">${["videos", "assessment", "announcements"].map((k) => `<label class="choice"><input type="checkbox" ${s["feature_" + k] === true || s["feature_" + k] === "true" ? "checked" : ""} onchange="setFeature('feature_${k}',this.checked)"> ${k}</label>`).join("")}</div></section><section class="card" style="margin-top:16px"><h2>Assessment access</h2><label class="choice"><input type="checkbox" ${s.assessment_open === true || s.assessment_open === "true" ? "checked" : ""} onchange="admin('setAssessment',{open:this.checked}).then(load).catch(e=>toast(e.message,true))"> Open globally</label>${state.data.tracks.map((t) => `<label class="choice"><input type="checkbox" ${s["assessment_track_" + t.name] === true || s["assessment_track_" + t.name] === "true" ? "checked" : ""} onchange="setTrackAssessment('${esc(t.name)}',this.checked)"> Open for ${esc(t.name)}</label>`).join("")}</section><section class="card" style="margin-top:16px"><h2>Bulk progress reset</h2><button class="secondary" onclick="resetAll()">Reset selected tutors from Tutors</button></section>`;
+      }
+      async function setFeature(key, value) {
+        try {
+          await admin("setSetting", { key, value });
+          await load();
+          go("settings");
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+      async function setTrackAssessment(track, open) {
+        try {
+          await admin("setAssessment", { track, open });
+          await load();
+          go("settings");
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+      async function publishAnnouncement() {
+        try {
+          const target = $("#annTarget").value;
+          await admin("announce", {
+            row: {
+              title: $("#annTitle").value,
+              body: $("#annBody").value,
+              target,
+              important: $("#annImportant").checked,
+            },
+          });
+          await load();
+          go("announcements");
+          toast("Announcement published.");
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+      function adminAnnouncements() {
+        const d = state.data;
+        $("#view").innerHTML =
+          heading(
+            "Announcements",
+            "Publish an update to the selected audience.",
+          ) +
+          `<section class="card"><div class="profilegrid"><div class="field"><label>Title</label><input id="annTitle" maxlength="200"></div><div class="field"><label>Audience</label><select id="annTarget"><option>All</option><option>Tutors</option><option>Mentors</option></select></div></div><div class="field"><label>Message</label><textarea id="annBody" maxlength="4000"></textarea></div><label class="choice"><input id="annImportant" type="checkbox"> Mark as important</label><button onclick="publishAnnouncement()">Publish announcement</button></section><section class="card" style="margin-top:16px"><h2>Recent announcements</h2>${listAnnouncements(d.announcements)}</section>`;
+      }
+      function admin(action, extra = {}) {
+        return API("admin", { adminAction: action, ...extra });
+      }
+      async function deleteRecord(action, id) {
+        modal("Confirm delete", "<p>This record will be removed.</p>", [
+          { label: "Cancel", cls: "ghost", run: closeModal },
+          {
+            label: "Delete",
+            cls: "danger",
+            run: async () => {
+              try {
+                await admin(action, { id });
+                closeModal();
+                await load();
+                go(action.includes("Video") ? "videos" : "questions");
+              } catch (e) {
+                toast(e.message, true);
+              }
+            },
+          },
+        ]);
+      }
+      async function reactivate(id) {
+        try {
+          await admin("reactivate", { id });
+          await load();
+          go("tutors");
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+      function selectedIds() {
+        return [...document.querySelectorAll(".pick:checked")].map(
+          (x) => x.value,
+        );
+      }
+      async function resetSelected() {
+        const ids = selectedIds();
+        if (!ids.length) return toast("Select at least one tutor.", true);
+        modal(
+          "Reset progress",
+          `<p>Reset videos, assessment and violations for ${ids.length} tutor(s)? Existing attempts remain in history.</p>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Reset progress",
+              cls: "secondary",
+              run: async () => {
+                try {
+                  await admin("resetProgress", { ids });
+                  closeModal();
+                  await load();
+                  go("tutors");
+                  toast("Progress reset.");
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      function resetAll() {
+        const ids = selectedIds();
+        resetSelected();
+      }
+      async function bulkImport(kind) {
+        const schema =
+          kind === "questions"
+            ? "Questions: track, prompt, choices (array), answer."
+            : kind === "mentors"
+              ? "Mentors: optional id, name, password."
+              : "Tutors: optional id, name, nid, email, mentorId, track, dashboardAccount, type.";
+        modal(
+          "Bulk import " + kind,
+          `<p>Paste a JSON array. ${schema}</p><div class="field"><label>JSON rows</label><textarea id="bulkJson" style="min-height:180px"></textarea></div>`,
+          [
+            { label: "Cancel", cls: "ghost", run: closeModal },
+            {
+              label: "Import",
+              run: async () => {
+                try {
+                  const rows = JSON.parse($("#bulkJson").value);
+                  const action =
+                    kind === "tutors"
+                      ? "importTutors"
+                      : kind === "mentors"
+                        ? "importMentors"
+                        : "saveQuestionBulk";
+                  await admin(action, { rows });
+                  closeModal();
+                  await load();
+                  go(kind === "questions" ? "questions" : kind);
+                  toast("Import complete.");
+                } catch (e) {
+                  toast(e.message, true);
+                }
+              },
+            },
+          ],
+        );
+      }
+      async function exportCsv() {
+        try {
+          const x = await admin("export"),
+            rows = [
+              ["Metric", "Value"],
+              ["Total tutors", x.total],
+              ...Object.entries(x.status),
+              ["Average score", x.averageScore],
+              ["Pass rate", x.passRate],
+              ["Rule violations", x.violations],
+              ["Overall progress", x.progress],
+            ];
+          const csv = rows
+              .map((r) =>
+                r
+                  .map((c) => '"' + String(c).replaceAll('"', '""') + '"')
+                  .join(","),
+              )
+              .join("\r\n"),
+            a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+          a.download = "tutor-dashboard-analytics.csv";
+          a.click();
+          URL.revokeObjectURL(a.href);
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }
+    </script>
+    <script>
+      // Mentor progress uses this tutor's assigned active videos, not the number of all tracks.
+      window.progressPct = function (p) {
+        const total = Number(p.videoCount || 0);
+        const done = Math.min(
+          total,
+          Number(
+            p.completedVideoCount ?? JSON.parse(p.videoIds || "[]").length,
+          ),
+        );
+        return Math.round(
+          ((done + (p.assessmentState === "finished" ? 1 : 0)) / (total + 1)) *
+            100,
+        );
+      };
+      const originalAdminHome = window.adminHome;
+      window.adminHome = function () {
+        const a = state.data.analytics,
+          counts = a.mentors,
+          named = {};
+        Object.entries(counts).forEach(
+          ([id, n]) => (named[a.mentorNames?.[id] || id] = n),
+        );
+        a.mentors = named;
+        originalAdminHome();
+        a.mentors = counts;
+      };
+    </script>
+  </body>
+</html>
