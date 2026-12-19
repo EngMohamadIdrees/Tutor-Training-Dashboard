@@ -9,7 +9,7 @@
     <script>
       const CONFIG = {
         API_URL:
-          "https://script.google.com/macros/s/AKfycbxnZNvlnJVTALWKnWfHwBiHZT3DfS3HwRAD4attKLpNleLCwqIfhJcymOTIDRkNrG6mIQ/exec",
+          "https://script.google.com/macros/s/AKfycby3k-vu-yvd8aVxjwQOgPfUtzgLXhgYNWD-YEPrHkOGdMLp4SeRlzxDJkk5hbZwiFhQWA/exec",
         LOGOS: { mcit: "mcit.png", decp: "decp.png", ischool: "ischool.png" },
         COLORS: {
           blue: "#056fec",
@@ -1261,7 +1261,6 @@
           `<section class="card"><div class="profilegrid">${Object.entries({
             "Mentor Name": t.mentorName,
             "Track Name": t.track,
-            "Level Number": t.level,
             "iSchool Dashboard Account": t.dashboardAccount,
             "Tutor ID": t.id,
             "Tutor Name": t.name,
@@ -1733,7 +1732,6 @@
             Mentor:
               state.data.mentors.find((m) => m.id === t.mentorId)?.name || "—",
             Track: t.track,
-            Level: t.level,
             "Tutor type": t.type,
             Status: t.status,
           })
@@ -1755,25 +1753,38 @@
             "Add and manage tutor accounts.",
             `<button onclick="tutorEditor()">Add tutor</button><button class="soft" onclick="bulkImport('tutors')">Bulk import</button><button class="secondary" onclick="resetSelected()">Reset progress</button>`,
           ) +
-          `<div class="toolbar"><input id="adminSearch" placeholder="Search tutor name or ID"><select id="adminStatus"><option value="">All statuses</option>${["Not Started Yet", "In Progress", "Passed", "Failed", "Withdrawn"].map((x) => `<option>${x}</option>`).join("")}</select><select id="trackFilter"><option value="">All tracks</option>${d.tracks.map((t) => `<option>${esc(t.name)}</option>`).join("")}</select></div><div id="tutorTable"></div>`;
-        const draw = () => {
-          const q = $("#adminSearch").value.toLowerCase(),
-            f = $("#adminStatus").value,
-            tr = $("#trackFilter").value,
-            rows = d.tutors.filter(
-              (t) =>
-                (!f || t.status === f) &&
-                (!tr || t.track === tr) &&
-                `${t.name} ${t.id}`.toLowerCase().includes(q),
-            );
-          $("#tutorTable").innerHTML =
-            `<div class="tablebox"><table><thead><tr><th><input type="checkbox" onchange="document.querySelectorAll('.pick').forEach(x=>x.checked=this.checked)"></th><th>Name</th><th>Tutor ID</th><th>NID</th><th>Mentor</th><th>Track</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map((t) => `<tr><td><input class="pick" type="checkbox" value="${esc(t.id)}"></td><td>${esc(t.name)}</td><td>${esc(t.id)}</td><td>${esc(t.nid)}</td><td>${esc(d.mentors.find((m) => m.id === t.mentorId)?.name || "—")}</td><td>${esc(t.track)}</td><td>${esc(t.type)}</td><td>${badge(t.status)}</td><td><div class="actions"><button class="soft" onclick="adminTutorDetail('${esc(t.id)}')">Details</button><button class="soft" onclick="tutorEditor('${esc(t.id)}')">Edit</button>${t.status === "Withdrawn" ? `<button onclick="reactivate('${esc(t.id)}')">Reactivate</button>` : ""}</div></td></tr>`).join("")}</tbody></table></div>`;
-        };
-        $("#adminSearch").oninput = draw;
-        $("#adminStatus").onchange = draw;
-        $("#trackFilter").onchange = draw;
-        draw();
+          `<div class="toolbar"><input id="adminSearch" placeholder="Search tutor name or ID"><select id="adminStatus"><option value="">All statuses</option>${["Not Started Yet", "In Progress", "Passed", "Failed", "Withdrawn"].map((x) => `<option>${x}</option>`).join("")}</select><select id="trackFilter"><option value="">All tracks</option>${d.tracks.map((t) => `<option>${esc(t.name)}</option>`).join("")}</select><select id="mentorFilter"><option value="">All Mentors</option>${d.mentors.map((m) => m.name).sort(new Intl.Collator(undefined,{sensitivity:"base"}).compare).map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}<option value="Unassigned">Unassigned</option></select><button class="ghost" onclick="clearTutorFilters()">Clear filters</button><button id="exportTutorCsvButton" class="soft" onclick="exportTutorCsv()">Export filtered CSV</button></div><p id="tutorCount" class="muted" aria-live="polite">Loading Tutors…</p><div class="toolbar"><label>Rows per page <select id="tutorPageSize"><option>25</option><option>50</option><option>100</option></select></label><span id="tutorPager" class="actions"></span></div><div id="tutorTable"></div>`;
+        state.tutorSort = state.tutorSort || { key: "name", direction: 1 };
+        state.tutorPage = 0;
+        let timer;
+        const refresh = () => { clearTimeout(timer); timer=setTimeout(()=>fetchAdminTutors(true),180); };
+        $("#adminSearch").oninput = refresh;
+        ["adminStatus","trackFilter","mentorFilter"].forEach(id=>$("#"+id).onchange=refresh);
+        $("#tutorPageSize").onchange=()=>drawAdminTutors();
+        fetchAdminTutors(true);
       }
+      async function fetchAdminTutors(resetPage=false) {
+        if(resetPage)state.tutorPage=0;
+        const request=state.tutorFilterRequest=(state.tutorFilterRequest||0)+1;
+        if($("#exportTutorCsvButton"))$("#exportTutorCsvButton").disabled=true;
+        if($("#tutorCount"))$("#tutorCount").textContent="Filtering Tutors…";
+        const filters={search:$("#adminSearch")?.value||"",status:$("#adminStatus")?.value||"",track:$("#trackFilter")?.value||"",mentorName:$("#mentorFilter")?.value||""};
+        try { const result=await admin("filterTutors",{filters});if(request!==state.tutorFilterRequest)return;state.filteredTutors=result;drawAdminTutors(); }
+        catch(e){if(request===state.tutorFilterRequest)toast(e.message,true);}
+        finally{if(request===state.tutorFilterRequest&&$("#exportTutorCsvButton"))$("#exportTutorCsvButton").disabled=false;}
+      }
+      function drawAdminTutors(){
+        const all=state.filteredTutors||[],collator=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"}),key=state.tutorSort?.key||"name",dir=state.tutorSort?.direction||1;
+        const rows=all.slice().sort((a,b)=>dir*collator.compare(String(a[key]||""),String(b[key]||""))),size=Number($("#tutorPageSize")?.value||25),pages=Math.max(1,Math.ceil(rows.length/size));state.tutorPage=Math.min(state.tutorPage||0,pages-1);const page=rows.slice(state.tutorPage*size,(state.tutorPage+1)*size);
+        $("#tutorCount").textContent=`${all.length} Tutor${all.length===1?"":"s"}`;
+        const headers=[["name","Name"],["id","Tutor ID"],["nid","NID"],["mentorName","Mentor"],["track","Track"],["type","Type"],["status","Status"]];
+        $("#tutorTable").innerHTML=page.length?`<div class="tablebox"><table><thead><tr><th><input type="checkbox" aria-label="Select visible tutors" onchange="document.querySelectorAll('.pick').forEach(x=>x.checked=this.checked)"></th>${headers.map(([k,label])=>`<th><button class="ghost" onclick="sortAdminTutors('${k}')">${label}${key===k?(dir===1?' ▲':' ▼'):''}</button></th>`).join("")}<th>Actions</th></tr></thead><tbody>${page.map(t=>`<tr><td><input class="pick" type="checkbox" value="${esc(t.id)}"></td><td>${esc(t.name)}</td><td>${esc(t.id)}</td><td>${esc(t.nid)}</td><td>${esc(t.mentorName||"Unassigned")}</td><td>${esc(t.track)}</td><td>${esc(t.type)}</td><td>${badge(t.status)}</td><td><div class="actions"><button class="soft" onclick="adminTutorDetail('${esc(t.id)}')">Details</button><button class="soft" onclick="tutorEditor('${esc(t.id)}')">Edit</button>${t.status==="Withdrawn"?`<button onclick="reactivate('${esc(t.id)}')">Reactivate</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty card">No records found.</div>';
+        $("#tutorPager").innerHTML=`<button class="ghost" ${state.tutorPage<=0?"disabled":""} onclick="changeTutorPage(-1)">Previous</button><span>Page ${state.tutorPage+1} of ${pages}</span><button class="ghost" ${state.tutorPage>=pages-1?"disabled":""} onclick="changeTutorPage(1)">Next</button>`;
+      }
+      function sortAdminTutors(key){if(state.tutorSort?.key===key)state.tutorSort.direction*=-1;else state.tutorSort={key,direction:1};drawAdminTutors();}
+      function changeTutorPage(delta){state.tutorPage=Math.max(0,(state.tutorPage||0)+delta);drawAdminTutors();}
+      function clearTutorFilters(){["adminSearch","adminStatus","trackFilter","mentorFilter"].forEach(id=>{const e=$("#"+id);if(e)e.value="";});fetchAdminTutors(true);}
+      function exportTutorCsv(){const rows=state.filteredTutors||[],cols=["Name","Tutor ID","NID","Mentor","Track","Type","Status","Email","Dashboard Account"],keys=["name","id","nid","mentorName","track","type","status","email","dashboardAccount"],csv=[cols,...rows.map(t=>keys.map(k=>t[k]||""))].map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(",")).join("\r\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="tutors-filtered.csv";a.click();URL.revokeObjectURL(a.href);}
       async function tutorEditor(id = "") {
         const d = state.data,
           t = d.tutors.find((x) => x.id === id) || {};
@@ -1888,13 +1899,12 @@
         $("#view").innerHTML =
           heading(
             "Tracks & links",
-            "Update level, materials, passing score, question count and shared links.",
+            "Update materials, passing score, question count and shared links.",
           ) +
           table(
-            ["Track", "Level", "Passing %", "Questions", "Material"],
+            ["Track", "Passing %", "Questions", "Material"],
             d.tracks.map((t) => [
               esc(t.name),
-              esc(t.level),
               esc(t.passingPercent),
               esc(t.questionCount),
               `<button class="soft" onclick='trackEditor(${JSON.stringify(t).replaceAll("'", "&#39;")})'>Edit</button>`,
@@ -1905,7 +1915,7 @@
       async function trackEditor(t) {
         modal(
           "Edit track",
-          `<p><b>${esc(t.name)}</b></p><div class="profilegrid"><div class="field"><label>Level number</label><input id="trLevel" type="number" value="${esc(t.level)}"></div><div class="field"><label>Passing percentage</label><input id="trPass" type="number" min="0" max="100" value="${esc(t.passingPercent)}"></div><div class="field"><label>Question count</label><input id="trCount" type="number" min="1" value="${esc(t.questionCount)}"></div><div class="field"><label>Material HTTPS link</label><input id="trLink" value="${esc(t.materialLink)}"></div></div>`,
+          `<p><b>${esc(t.name)}</b></p><div class="profilegrid"><div class="field"><label>Passing percentage</label><input id="trPass" type="number" min="0" max="100" value="${esc(t.passingPercent)}"></div><div class="field"><label>Question count</label><input id="trCount" type="number" min="1" value="${esc(t.questionCount)}"></div><div class="field"><label>Material HTTPS link</label><input id="trLink" value="${esc(t.materialLink)}"></div></div>`,
           [
             { label: "Cancel", cls: "ghost", run: closeModal },
             {
@@ -1915,7 +1925,6 @@
                   await admin("saveTrack", {
                     row: {
                       ...t,
-                      level: $("#trLevel").value,
                       passingPercent: $("#trPass").value,
                       questionCount: $("#trCount").value,
                       materialLink: $("#trLink").value,
